@@ -262,19 +262,27 @@ details.acc[open] > summary{ border-bottom:1px solid var(--line); }
 #stTag{ font:700 13px var(--sans); padding:2px 9px; border:1px solid var(--brand-dk);
   color:#9c3100; background:var(--brand-tint); }
 .sh-addr{ font-size:13.5px; color:var(--muted); margin-top:5px; font-weight:600; flex:0 0 auto; }
-/* ══ 语音播报条（瑞士风硬边） ══ */
-.sh-tts{ display:flex; align-items:center; gap:6px; flex:0 0 auto; margin-top:10px;
-  padding:7px 8px; border:1px solid var(--ink); background:var(--bg); }
-.tts-main{ flex:0 0 auto; border:1px solid var(--ink); background:var(--brand); color:#fff;
-  font:800 14px var(--sans); padding:6px 11px; cursor:pointer; border-radius:0; }
+/* ══ 语音播报条（瑞士风硬边 · 高辨识入口） ══ */
+.sh-tts{ display:flex; align-items:center; gap:7px; flex:0 0 auto; margin-top:11px;
+  padding:8px 9px; border:2px solid var(--brand); background:var(--brand-tint); }
+.tts-main{ flex:0 0 auto; display:inline-flex; align-items:center; gap:7px;
+  border:1px solid var(--ink); background:var(--brand); color:#fff;
+  font:800 16px var(--sans); padding:8px 14px; cursor:pointer; border-radius:0;
+  box-shadow:2px 2px 0 var(--ink); }
 .tts-main:hover{ background:var(--brand-dk); }
+.tts-main:active{ transform:translate(1px,1px); box-shadow:1px 1px 0 var(--ink); }
 .tts-main.playing{ background:var(--ink); }
-.tts-rate{ flex:0 0 auto; border:1px solid var(--line2); background:#fff; color:var(--ink);
-  font:700 13px var(--mono); padding:6px 8px; cursor:pointer; border-radius:0; }
-.tts-stop{ flex:0 0 auto; border:1px solid var(--line2); background:#fff; color:var(--brand-dk);
-  font:700 13px var(--sans); padding:6px 8px; cursor:pointer; border-radius:0; }
+.tts-ico{ width:20px; height:20px; flex:0 0 auto; fill:none; stroke:currentColor;
+  stroke-width:2.2; stroke-linecap:square; stroke-linejoin:miter; }
+.tts-ico .spk{ fill:currentColor; stroke:none; }
+.tts-main:not(.playing) .tts-ico{ animation:ttsPulse 2.2s ease-in-out infinite; }
+@keyframes ttsPulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.14); } }
+.tts-rate{ flex:0 0 auto; border:1px solid var(--ink); background:#fff; color:var(--ink);
+  font:700 13px var(--mono); padding:9px 8px; cursor:pointer; border-radius:0; }
+.tts-stop{ flex:0 0 auto; border:1px solid var(--ink); background:#fff; color:var(--brand-dk);
+  font:800 13px var(--sans); padding:9px 9px; cursor:pointer; border-radius:0; }
 .tts-stop[hidden]{ display:none; }
-.tts-status{ flex:1 1 auto; min-width:0; font-size:12.5px; color:var(--muted); font-weight:700;
+.tts-status{ flex:1 1 auto; min-width:0; font-size:12.5px; color:var(--brand-dk); font-weight:800;
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .sh-intro.reading, .sh-hist p.reading{ background:var(--brand-tint); border-left-color:var(--brand-dk); }
 
@@ -1410,7 +1418,12 @@ footer{ text-align:center; font-size:13.5px; color:var(--muted);
     </div>
     <div class="sh-addr" id="stAddr"></div>
     <div class="sh-tts" id="stTts">
-      <button class="tts-main" id="ttsPlay" type="button">🔊 语音播报</button>
+      <button class="tts-main" id="ttsPlay" type="button" aria-label="语音播报景点介绍">
+        <svg class="tts-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="spk" d="M3 9v6h4l5 4V5L7 9H3z"/>
+          <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>
+        </svg><span id="ttsLabel">语音播报</span>
+      </button>
       <button class="tts-rate" id="ttsRate" type="button" title="切换语速">1.0×</button>
       <button class="tts-stop" id="ttsStop" type="button" hidden>⏹ 停止</button>
       <span class="tts-status" id="ttsStatus"></span>
@@ -1729,7 +1742,8 @@ window.__SIGHTS = [{"name":"开元寺","address":"泉州市鲤城区西街176号
   function stopKeep(){ if (keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
   function setTts(state, msg){
     ttsState = state;
-    ttsPlay.textContent = state === 'playing' ? '⏸ 暂停' : (state === 'paused' ? '▶ 继续' : '🔊 语音播报');
+    document.getElementById('ttsLabel').textContent =
+      state === 'playing' ? '暂停播报' : (state === 'paused' ? '继续播报' : '语音播报');
     ttsPlay.classList.toggle('playing', state === 'playing');
     ttsStop.hidden = state === 'idle';
     ttsStatus.textContent = msg || '';
@@ -1738,7 +1752,7 @@ window.__SIGHTS = [{"name":"开元寺","address":"泉州市鲤城区西街176号
     stopKeep(); clearReading();
     if (synth){ try{ synth.cancel(); }catch(e){} }
     segs = []; segIdx = 0;
-    if (ttsState !== 'idle' || ttsStatus.textContent) setTts('idle', '');
+    if (ttsState !== 'idle' || ttsStatus.textContent) setTts('idle', '点此听讲解 · 约 1 分钟');
   }
   function speakSeg(){
     if (ttsState !== 'playing' || segIdx >= segs.length){ stopTts(); return; }
