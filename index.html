@@ -262,6 +262,22 @@ details.acc[open] > summary{ border-bottom:1px solid var(--line); }
 #stTag{ font:700 13px var(--sans); padding:2px 9px; border:1px solid var(--brand-dk);
   color:#9c3100; background:var(--brand-tint); }
 .sh-addr{ font-size:13.5px; color:var(--muted); margin-top:5px; font-weight:600; flex:0 0 auto; }
+/* ══ 语音播报条（瑞士风硬边） ══ */
+.sh-tts{ display:flex; align-items:center; gap:6px; flex:0 0 auto; margin-top:10px;
+  padding:7px 8px; border:1px solid var(--ink); background:var(--bg); }
+.tts-main{ flex:0 0 auto; border:1px solid var(--ink); background:var(--brand); color:#fff;
+  font:800 14px var(--sans); padding:6px 11px; cursor:pointer; border-radius:0; }
+.tts-main:hover{ background:var(--brand-dk); }
+.tts-main.playing{ background:var(--ink); }
+.tts-rate{ flex:0 0 auto; border:1px solid var(--line2); background:#fff; color:var(--ink);
+  font:700 13px var(--mono); padding:6px 8px; cursor:pointer; border-radius:0; }
+.tts-stop{ flex:0 0 auto; border:1px solid var(--line2); background:#fff; color:var(--brand-dk);
+  font:700 13px var(--sans); padding:6px 8px; cursor:pointer; border-radius:0; }
+.tts-stop[hidden]{ display:none; }
+.tts-status{ flex:1 1 auto; min-width:0; font-size:12.5px; color:var(--muted); font-weight:700;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sh-intro.reading, .sh-hist p.reading{ background:var(--brand-tint); border-left-color:var(--brand-dk); }
+
 .sh-body{ overflow-y:auto; margin-top:13px; flex:1; min-height:0; }
 /* ══ 景点图片轮播（瑞士风：硬边/白底/国际橙） ══ */
 .sh-gal{ margin-bottom:14px; border:1px solid var(--ink); background:#fff; }
@@ -514,16 +530,16 @@ footer{ text-align:center; font-size:13.5px; color:var(--muted);
       <div class="on-glass">
         <div class="sec-hd"><span class="sec-no">3</span><h2>住宿</h2>
           <span class="tail">2 晚 · 泉州录莳民宿</span></div>
-        <div class="lite card">
+        <div class="lite card" data-lat="24.912867" data-lng="118.583974">
           <div class="ch"><span class="cn">泉州录莳民宿</span><span class="tag mint">民宿</span></div>
           <div class="crow"><span class="tag gray">12/27 – 12/29 · 2 晚</span>
-            <span class="tag brand">地址待补录</span></div>
-          <div class="cdesc">地址待补录。订房确认后请填入实际门牌与位置，导航按钮将按店名唤起地图搜索。</div>
+            <span class="tag brand">鲤城区新华北路 172 号</span></div>
+          <div class="cdesc">泉州市鲤城区鲤中街道新华北路 172 号（西街开元寺店）。距开元寺约 100 米、西街约 250 米，步行两三分钟即达；2024 年开业，由闽南红砖古厝改造，带免费停车与天台。</div>
           <div class="kv"><span class="kk">入住 / 退房</span><span class="vv">12/27 晚入住 · 12/29 中午退房</span></div>
           <div class="kv"><span class="kk">价格</span><span class="vv">原规划未记录</span></div>
           <div class="card-act"><button class="nav-btn" type="button"
             data-name="泉州录莳民宿"
-            data-dest="泉州录莳民宿">📍 导航到民宿</button></div>
+            data-dest="泉州录莳民宿(西街开元寺店) 泉州市鲤城区鲤中街道新华北路172号">📍 导航到民宿</button></div>
         </div>
         <div class="tip">💡 <b>提示：</b>夜间 22:00 后到达建议提前跟店家说一声；
           石板路不便拖箱，行李尽量轻装。</div>
@@ -558,7 +574,7 @@ footer{ text-align:center; font-size:13.5px; color:var(--muted);
         <ul class="plain">
           <li><b>去程</b> 深圳光明城站 → 泉州站 · 12/27（周日）· 原班次 17:12 发车 / 21:29 抵达 <span class="tag gray">时刻待按新日期重订</span>
             <span class="tag mint">车程约 4 小时 17 分</span></li>
-          <li><b>接驳</b> 出站打车 / 网约车至泉州录莳民宿（车程以实际地址为准）</li>
+          <li><b>接驳</b> 出站打车 / 网约车至泉州录莳民宿（新华北路 172 号，约 8.4 公里 / 25–35 分钟）</li>
           <li><b>回程</b> 泉州站 → 深圳光明城站 · 12/29（周二）· 原班次 16:32 发车 <span class="tag gray">时刻待按新日期重订</span>
             <span class="tag mint">建议 14:00 后从古城出发去车站</span></li>
         </ul>
@@ -582,7 +598,7 @@ footer{ text-align:center; font-size:13.5px; color:var(--muted);
           <summary><span class="cd">Day1</span><span class="ct">深圳光明城站 → 泉州站 → 西街</span><span class="ar">▼</span></summary>
           <div class="acc-body">
             <div class="slot"><span class="tm eve">21:29</span><span class="tx">
-              <b>抵达泉州站</b> · 高铁到达（深圳光明城 17:12 发车，车程约 4 小时 17 分），出站后打车/网约车前往民宿，车程约 30-40 分钟。</span></div>
+              <b>抵达泉州站</b> · 高铁到达（深圳光明城 17:12 发车，车程约 4 小时 17 分），出站后打车/网约车前往民宿（新华北路 172 号），车程约 25–35 分钟。</span></div>
             <div class="slot"><span class="tm eve">22:10</span><span class="tx">
               <b>入住民宿</b> · 泉州录莳民宿，稍作休整。</span></div>
             <div class="slot"><span class="tm eve">22:40</span><span class="tx">
@@ -1365,7 +1381,7 @@ footer{ text-align:center; font-size:13.5px; color:var(--muted);
 
   <footer>
     泉州 · 12.27–12.29 旅行指南 ｜ 点「导航」→ 选地图 App → 直接跳转本机导航<br>
-    数据来源：3 篇小红书图文 + 29 篇美食笔记 + 腾讯地图/携程（德文虾仔面）+ 多源天气 · 更新 2026-12-25<br>
+    数据来源：3 篇小红书图文 + 29 篇美食笔记 + 腾讯地图/携程（德文虾仔面、录莳民宿）+ 多源天气 · 更新 2026-12-25<br>
     景点图片来自网络公开资料，版权归原作者所有，仅作行程参考；不凡鲜花园艺为花艺氛围示意
   </footer>
 
@@ -1393,6 +1409,12 @@ footer{ text-align:center; font-size:13.5px; color:var(--muted);
       <span class="tag terra" id="stTag"></span>
     </div>
     <div class="sh-addr" id="stAddr"></div>
+    <div class="sh-tts" id="stTts">
+      <button class="tts-main" id="ttsPlay" type="button">🔊 语音播报</button>
+      <button class="tts-rate" id="ttsRate" type="button" title="切换语速">1.0×</button>
+      <button class="tts-stop" id="ttsStop" type="button" hidden>⏹ 停止</button>
+      <span class="tts-status" id="ttsStatus"></span>
+    </div>
     <div class="sh-body">
       <div class="sh-gal" id="stGal">
         <div class="gal-stage" id="galStage">
@@ -1689,8 +1711,113 @@ window.__SIGHTS = [{"name":"开元寺","address":"泉州市鲤城区西街176号
     else if (e.key === 'ArrowRight') stepGal(1);
   });
 
+  /* ── 语音播报（Web Speech API：本地系统语音，无需联网） ── */
+  var synth = window.speechSynthesis;
+  var ttsBar = document.getElementById('stTts');
+  var ttsPlay = document.getElementById('ttsPlay');
+  var ttsRate = document.getElementById('ttsRate');
+  var ttsStop = document.getElementById('ttsStop');
+  var ttsStatus = document.getElementById('ttsStatus');
+  var rates = [1, 1.2, 0.85], rateIdx = 0;
+  var ttsState = 'idle', curSightIdx = -1;
+  var segs = [], segIdx = 0, keepAlive = null;
+
+  function clearReading(){
+    var els = body.querySelectorAll('.reading');
+    for (var i = 0; i < els.length; i++) els[i].classList.remove('reading');
+  }
+  function stopKeep(){ if (keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+  function setTts(state, msg){
+    ttsState = state;
+    ttsPlay.textContent = state === 'playing' ? '⏸ 暂停' : (state === 'paused' ? '▶ 继续' : '🔊 语音播报');
+    ttsPlay.classList.toggle('playing', state === 'playing');
+    ttsStop.hidden = state === 'idle';
+    ttsStatus.textContent = msg || '';
+  }
+  function stopTts(){
+    stopKeep(); clearReading();
+    if (synth){ try{ synth.cancel(); }catch(e){} }
+    segs = []; segIdx = 0;
+    if (ttsState !== 'idle' || ttsStatus.textContent) setTts('idle', '');
+  }
+  function speakSeg(){
+    if (ttsState !== 'playing' || segIdx >= segs.length){ stopTts(); return; }
+    clearReading();
+    var seg = segs[segIdx], myIdx = segIdx;
+    if (seg.el){
+      seg.el.classList.add('reading');
+      if (seg.el.scrollIntoView){ try{ seg.el.scrollIntoView({block:'nearest', behavior:'smooth'}); }catch(e){} }
+    }
+    var u = new SpeechSynthesisUtterance(seg.text);
+    u.lang = 'zh-CN';
+    var v = zhVoice(); if (v) u.voice = v;
+    u.rate = rates[rateIdx]; u.pitch = 1;
+    u.onstart = function(){ setTts('playing', '正在播报 ' + (myIdx + 1) + '/' + segs.length); };
+    u.onend = function(){
+      if (ttsState !== 'playing' || myIdx !== segIdx) return;
+      segIdx++;
+      if (segIdx < segs.length) speakSeg(); else stopTts();
+    };
+    u.onerror = function(ev){
+      if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+      stopTts();
+      ttsStatus.textContent = '当前环境无中文语音包，建议用 Safari / Chrome';
+    };
+    try{ synth.speak(u); }catch(e){ stopTts(); }
+  }
+  function startTts(){
+    stopTts();
+    var s = D[curSightIdx]; if (!s) return;
+    segs = [];
+    if (s.intro) segs.push({text: s.name + '。' + s.intro, el: document.getElementById('stIntro')});
+    var histEls = body.querySelectorAll('#stHist p');
+    (s.history || []).forEach(function(t, k){ segs.push({text: t, el: histEls[k] || null}); });
+    if (!segs.length){ ttsStatus.textContent = '暂无可播报内容'; return; }
+    segIdx = 0;
+    setTts('playing', '正在准备…');
+    speakSeg();
+    stopKeep();
+    keepAlive = setInterval(function(){
+      if (ttsState === 'playing' && synth.speaking && !synth.paused){
+        try{ synth.pause(); synth.resume(); }catch(e){}
+      }
+    }, 10000);
+  }
+  var voices = [];
+  function loadVoices(){ voices = synth ? (synth.getVoices() || []) : []; }
+  function zhVoice(){
+    var zh = voices.filter(function(v){ return /^zh/i.test(v.lang || ''); });
+    return zh.filter(function(v){ return /zh[-_]?CN/i.test(v.lang || ''); })[0] || zh[0] || null;
+  }
+  if (!synth || !window.SpeechSynthesisUtterance){
+    ttsBar.style.display = 'none';
+    synth = null;
+  } else {
+    loadVoices();
+    if (synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices);
+    ttsPlay.addEventListener('click', function(){
+      if (ttsState === 'idle') startTts();
+      else if (ttsState === 'playing'){ try{ synth.pause(); }catch(e){} setTts('paused', '已暂停'); }
+      else { try{ synth.resume(); }catch(e){} setTts('playing', '继续播报'); }
+    });
+    ttsStop.addEventListener('click', stopTts);
+    ttsRate.addEventListener('click', function(){
+      rateIdx = (rateIdx + 1) % rates.length;
+      ttsRate.textContent = rates[rateIdx].toFixed(1) + '×';
+      if (ttsState !== 'idle'){
+        var pos = segIdx, paused = ttsState === 'paused';
+        stopTts(); segIdx = pos;
+        setTts('playing', '语速已调整');
+        speakSeg();
+        if (paused){ try{ synth.pause(); }catch(e){} setTts('paused', '已暂停'); }
+      }
+    });
+  }
+  window.addEventListener('pagehide', stopTts);
+
   window.openSightSheet = function(i){
     var s = D[i]; if (!s) return;
+    stopTts(); curSightIdx = i;
     photos = s.photos || []; pidx = 0; renderGal();
     document.getElementById('stName').textContent = s.name || '';
     var tg = document.getElementById('stTag');
@@ -1736,7 +1863,7 @@ window.__SIGHTS = [{"name":"开元寺","address":"泉州市鲤城区西街176号
     mask.classList.add('show');
     if (body) body.scrollTop = 0;
   };
-  function close(){ mask.classList.remove('show'); }
+  function close(){ stopTts(); mask.classList.remove('show'); }
   document.getElementById('stCancel').addEventListener('click', close);
   mask.addEventListener('click', function(e){ if (e.target === mask) close(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
