@@ -229,7 +229,7 @@ details.acc[open] > summary{ border-bottom:1px solid var(--line); }
 .flat-grid{ margin-bottom:13px; }
 
 /* ══ 地图选择器（底部抽屉） ══ */
-.picker-mask{ position:fixed; inset:0; z-index:60; background:rgba(21,21,21,.5);
+.picker-mask{ position:fixed; inset:0; z-index:90; background:rgba(21,21,21,.5);
   display:none; align-items:flex-end; justify-content:center; }
 .picker-mask.show{ display:flex; }
 .picker{ width:100%; max-width:520px; margin:0 auto; background:#fff;
@@ -1407,9 +1407,9 @@ footer{ text-align:center; font-size:13.5px; color:var(--muted);
   <div class="picker">
     <div class="pk-title">一键打开本机导航 App</div>
     <div class="pk-dest" id="pkDest"></div>
-    <a class="pk-btn" id="pkApple" rel="noopener">Apple 地图<small>iPhone 自带 · 直达路线规划</small></a>
-    <a class="pk-btn" id="pkAmap" rel="noopener">高德地图<small>已安装则直达 App，不经过网页版</small></a>
-    <a class="pk-btn" id="pkBaidu" rel="noopener">百度地图<small>已安装则直达 App，不经过网页版</small></a>
+    <a class="pk-btn" id="pkApple" rel="noopener">Apple 地图</a>
+    <a class="pk-btn" id="pkAmap" rel="noopener">高德地图</a>
+    <a class="pk-btn" id="pkBaidu" rel="noopener">百度地图</a>
     <div class="pk-hint" id="pkHint" hidden></div>
     <button class="pk-copy" id="pkCopy" type="button">复制地址</button>
     <button class="pk-cancel" id="pkCancel" type="button">取消</button>
@@ -1992,7 +1992,10 @@ window.__SIGHTS = [{"name":"开元寺","address":"泉州市鲤城区西街176号
   function close(){ stopTts(); mask.classList.remove('show'); }
   document.getElementById('stCancel').addEventListener('click', close);
   mask.addEventListener('click', function(e){ if (e.target === mask) close(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  document.addEventListener('keydown', function(e){
+    var pk = document.getElementById('pickerMask');
+    if (e.key === 'Escape' && !(pk && pk.classList.contains('show'))) close();
+  });
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('.detail-btn');
     if (!b) return;
