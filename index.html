@@ -24,7 +24,7 @@ html,body{ margin:0; }
 body{
   font-family:var(--sans); color:var(--ink); background:#fff;
   -webkit-font-smoothing:antialiased; line-height:1.7; overflow-x:hidden;
-  font-size:14px;
+  font-size:16px;
 }
 
 /* 去掉玻璃态背景层 */
@@ -43,13 +43,13 @@ body{
 
 /* ══ 页头 ══ */
 .hero{ padding:26px 28px 22px; }
-.hero .kicker{ font:700 11px var(--mono); letter-spacing:2px; color:var(--muted);
+.hero .kicker{ font:700 13px var(--mono); letter-spacing:2px; color:var(--muted);
   text-transform:uppercase; }
-.hero h1{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin:8px 0 6px; line-height:1.25; }
+.hero h1{ font-size:32px; font-weight:800; letter-spacing:-.5px; margin:8px 0 6px; line-height:1.25; }
 .hero h1 em{ font-style:normal; color:var(--brand-dk); }
-.hero .sub{ font-size:13px; color:var(--muted); font-weight:600; }
+.hero .sub{ font-size:15px; color:var(--muted); font-weight:600; }
 .meta{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
-.chip{ font-size:12px; font-weight:600; padding:5px 12px; border-radius:0;
+.chip{ font-size:14px; font-weight:600; padding:5px 12px; border-radius:0;
   background:#fff; border:1px solid var(--line2); color:var(--ink); }
 .chip b{ color:var(--brand-dk); font-weight:800; }
 
@@ -60,13 +60,13 @@ body{
   background:#fff; overflow:visible; }
 .tabbar button{ flex:none; width:100%; min-width:0; padding:11px 6px;
   border:0; border-right:1px solid var(--line2); border-radius:0;
-  cursor:pointer; font:inherit; font-size:13px; font-weight:700; color:var(--muted);
+  cursor:pointer; font:inherit; font-size:15px; font-weight:700; color:var(--muted);
   background:#fff; white-space:nowrap; transition:color .15s; display:flex;
   align-items:center; justify-content:center; gap:6px; }
 .tabbar button:last-child{ border-right:0; }
 .tabbar button:hover{ color:var(--ink); background:#fafafa; }
 .tabbar button.on{ color:var(--ink); background:#fff; box-shadow:inset 0 -3px var(--brand); }
-.tabbar .tn{ font:800 11px var(--mono); color:var(--brand); flex:0 0 auto; }
+.tabbar .tn{ font:800 13px var(--mono); color:var(--brand); flex:0 0 auto; }
 .tabbar button.on .tn{ color:var(--brand-dk); }
 .tabbar .tmini{ display:none; }
 
@@ -78,10 +78,10 @@ body{
 /* ══ 板块标题 ══ */
 .sec-hd{ display:flex; align-items:center; gap:10px; margin-bottom:16px; }
 .sec-no{ width:26px; height:26px; flex:0 0 auto; display:grid; place-items:center;
-  font:800 13px var(--mono); color:#fff; background:var(--ink); border-radius:0; }
-.sec-hd h2{ font-size:17px; font-weight:800; letter-spacing:-.2px; }
-.sec-hd .tail{ margin-left:auto; font-size:11.5px; color:var(--muted); font-weight:600; }
-.sub-hd{ font-size:13px; font-weight:800; color:var(--ink); margin:20px 0 10px;
+  font:800 15px var(--mono); color:#fff; background:var(--ink); border-radius:0; }
+.sec-hd h2{ font-size:19px; font-weight:800; letter-spacing:-.2px; }
+.sec-hd .tail{ margin-left:auto; font-size:13.5px; color:var(--muted); font-weight:600; }
+.sub-hd{ font-size:15px; font-weight:800; color:var(--ink); margin:20px 0 10px;
   display:flex; align-items:center; gap:7px; }
 .sub-hd:first-child{ margin-top:0; }
 .sub-hd::before{ content:""; width:4px; height:13px; background:var(--brand); flex:0 0 auto; }
@@ -93,20 +93,20 @@ body{
   border-bottom:1px solid var(--line); }
 .wcard:nth-child(3n){ border-right:0; }
 .wcard:nth-last-child(-n+3){ border-bottom:0; }
-.wcard .wd{ font:800 10.5px var(--mono); color:var(--muted); letter-spacing:.3px; }
-.wcard .wi{ font-size:21px; margin:5px 0 2px; line-height:1; }
-.wcard .wt{ font-size:13px; font-weight:800; font-variant-numeric:tabular-nums; }
-.wcard .wt i{ font-style:normal; font-size:11px; font-weight:600; color:var(--muted); margin-left:2px; }
-.wcard .wc{ font-size:10px; color:var(--muted); font-weight:600; margin-top:2px; }
+.wcard .wd{ font:800 12.5px var(--mono); color:var(--muted); letter-spacing:.3px; }
+.wcard .wi{ font-size:23px; margin:5px 0 2px; line-height:1; }
+.wcard .wt{ font-size:15px; font-weight:800; font-variant-numeric:tabular-nums; }
+.wcard .wt i{ font-style:normal; font-size:13px; font-weight:600; color:var(--muted); margin-left:2px; }
+.wcard .wc{ font-size:12px; color:var(--muted); font-weight:600; margin-top:2px; }
 .wcard.hot{ box-shadow:inset 0 3px var(--brand); }
 .wcard.cool{ box-shadow:inset 0 3px #9a9a9a; }
 
 /* ══ 表格 ══ */
 .tblwrap{ position:relative; z-index:5; overflow-x:auto; border:1px solid var(--line2);
   border-radius:0; background:#fff; }
-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+table{ width:100%; border-collapse:collapse; font-size:15.5px; }
 thead th{ position:sticky; top:0; z-index:2; background:#f3f3f3;
-  font:700 11.5px var(--sans); color:var(--muted); letter-spacing:.3px;
+  font:700 13.5px var(--sans); color:var(--muted); letter-spacing:.3px;
   text-align:left; padding:11px 14px; white-space:nowrap; border-bottom:1px solid var(--ink); }
 thead th.num{ text-align:right; }
 tbody td{ padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
@@ -116,7 +116,7 @@ tbody tr:hover{ background:#fafafa; }
 td.num{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; white-space:nowrap; }
 td .day-n{ font-weight:800; color:var(--brand-dk); white-space:nowrap; font-variant-numeric:tabular-nums; }
 td .rt{ font-weight:700; }
-tr.total td{ background:#f6f6f6; font-weight:800; font-size:14.5px; }
+tr.total td{ background:#f6f6f6; font-weight:800; font-size:16.5px; }
 tr.total td.num{ color:var(--brand-dk); }
 
 /* ══ 行程串联链（总览） ══ */
@@ -128,33 +128,33 @@ tr.total td.num{ color:var(--brand-dk); }
 .chain-i:last-child{ margin-bottom:0; }
 .chain-i::before{ content:""; position:absolute; left:-20.5px; top:50%; transform:translateY(-50%);
   width:9px; height:9px; background:var(--brand); }
-.chain-i .cd{ font:800 12px var(--mono); color:#fff; background:var(--ink);
+.chain-i .cd{ font:800 14px var(--mono); color:#fff; background:var(--ink);
   padding:2px 10px; flex:0 0 auto; }
-.chain-i .cr{ font-size:13.5px; font-weight:700; flex:0 1 auto; min-width:0; }
-.chain-i .cs{ font-size:12.5px; color:var(--muted); flex:1; min-width:0;
+.chain-i .cr{ font-size:15.5px; font-weight:700; flex:0 1 auto; min-width:0; }
+.chain-i .cs{ font-size:14.5px; color:var(--muted); flex:1; min-width:0;
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
 /* ══ 手风琴（详细规划） ══ */
 details.acc{ border:1px solid var(--line2); border-radius:0; margin-bottom:10px; overflow:hidden; background:#fff; }
 details.acc:last-child{ margin-bottom:0; }
 details.acc > summary{ list-style:none; cursor:pointer; padding:14px 18px;
-  display:flex; align-items:center; gap:11px; font-weight:800; font-size:13.5px; transition:background .15s; }
+  display:flex; align-items:center; gap:11px; font-weight:800; font-size:15.5px; transition:background .15s; }
 details.acc > summary::-webkit-details-marker{ display:none; }
 details.acc > summary:hover{ background:#fafafa; }
-details.acc > summary .cd{ font:800 12px var(--mono); color:#fff; background:var(--ink);
+details.acc > summary .cd{ font:800 14px var(--mono); color:#fff; background:var(--ink);
   padding:2px 10px; flex:0 0 auto; }
 details.acc > summary .ct{ flex:1; min-width:0; }
-details.acc > summary .ar{ font-size:11px; color:var(--muted); transition:transform .25s; flex:0 0 auto; }
+details.acc > summary .ar{ font-size:13px; color:var(--muted); transition:transform .25s; flex:0 0 auto; }
 details.acc[open] > summary .ar{ transform:rotate(180deg); }
 details.acc[open] > summary{ border-bottom:1px solid var(--line); }
 .acc-body{ padding:6px 18px 16px; position:relative; z-index:5; }
-.slot{ display:flex; gap:9px; font-size:13.5px; margin:9px 0; align-items:flex-start; }
-.slot .tm{ flex:0 0 auto; width:52px; font:700 11.5px var(--mono); color:var(--ink);
+.slot{ display:flex; gap:9px; font-size:15.5px; margin:9px 0; align-items:flex-start; }
+.slot .tm{ flex:0 0 auto; width:52px; font:700 13.5px var(--mono); color:var(--ink);
   text-align:center; padding:2px 0; border:1px solid var(--line2); background:#fbfbfb; }
 .slot .tm.eve{ border-color:var(--brand); color:var(--brand-dk); }
 .slot .tx{ flex:1; min-width:0; }
 .slot .tx b{ color:var(--ink); font-weight:700; }
-.slot .tx .hint{ color:var(--muted); font-size:12.5px; }
+.slot .tx .hint{ color:var(--muted); font-size:14.5px; }
 
 /* ══ 卡片网格（住宿 / 景点 / 美食） ══ */
 .cgrid{ display:grid; gap:0; position:relative; z-index:5; }
@@ -173,19 +173,19 @@ details.acc[open] > summary{ border-bottom:1px solid var(--line); }
 .card>*{ min-width:0; }
 .card .ch{ display:flex; align-items:flex-start; gap:8px; }
 .card .ch>*{ min-width:0; }
-.card .cn{ font-size:14.5px; font-weight:800; line-height:1.4; flex:1; min-width:0; }
-.card .cdesc{ font-size:12.5px; color:var(--muted); line-height:1.7; overflow-wrap:anywhere; }
-.card .crow{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12px; }
-.kv{ display:flex; justify-content:space-between; gap:10px; font-size:12.5px;
+.card .cn{ font-size:16.5px; font-weight:800; line-height:1.4; flex:1; min-width:0; }
+.card .cdesc{ font-size:14.5px; color:var(--muted); line-height:1.7; overflow-wrap:anywhere; }
+.card .crow{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:14px; }
+.kv{ display:flex; justify-content:space-between; gap:10px; font-size:14.5px;
   padding:5px 0; border-bottom:1px solid var(--line); }
 .kv:last-child{ border-bottom:0; }
 .kv .kk{ color:var(--muted); font-weight:600; flex:0 0 auto; }
 .kv .kk,.kv .vv{ min-width:0; }
 .kv .vv{ font-weight:800; text-align:right; overflow-wrap:anywhere; }
-.stars{ font-size:11.5px; letter-spacing:1px; color:var(--brand-dk); font-weight:800; }
+.stars{ font-size:13.5px; letter-spacing:1px; color:var(--brand-dk); font-weight:800; }
 
 /* ══ 标签 ══ */
-.tag{ display:inline-block; font-size:11px; font-weight:700; padding:2px 9px;
+.tag{ display:inline-block; font-size:13px; font-weight:700; padding:2px 9px;
   border-radius:0; border:1px solid currentColor; white-space:normal; overflow-wrap:anywhere;
   line-height:1.5; max-width:100%; }
 .tag.terra{ color:#9c3100; background:var(--brand-tint); border-color:var(--brand-dk); }
@@ -197,33 +197,33 @@ details.acc[open] > summary{ border-bottom:1px solid var(--line); }
 /* ══ 按钮 ══ */
 .card-act{ display:flex; justify-content:flex-end; gap:7px; margin-top:2px; position:relative; z-index:5; flex-wrap:wrap; }
 .nav-btn{ display:inline-flex; align-items:center; gap:4px; flex:0 0 auto;
-  font:700 11.5px var(--sans); padding:5px 12px; border-radius:0; cursor:pointer;
+  font:700 13.5px var(--sans); padding:5px 12px; border-radius:0; cursor:pointer;
   color:var(--ink); border:1px solid var(--brand); background:var(--brand);
   transition:background .15s; }
 .nav-btn:hover{ background:#ff753b; border-color:#ff753b; }
-.detail-btn{ font:700 11.5px var(--sans); padding:5px 12px; border-radius:0; cursor:pointer;
+.detail-btn{ font:700 13.5px var(--sans); padding:5px 12px; border-radius:0; cursor:pointer;
   color:var(--brand-dk); background:#fff; border:1px solid var(--brand-dk); transition:background .15s; }
 .detail-btn:hover{ background:var(--brand-tint); }
 
 /* ══ 筛选 / 排序条 ══ */
 .filter-bar{ display:flex; gap:7px; overflow-x:auto; padding:3px 2px 9px; margin-bottom:4px; position:relative; z-index:5; }
 .filter-bar::-webkit-scrollbar{ height:0; }
-.filter-bar button{ flex:0 0 auto; font:700 12px var(--sans); padding:6px 14px; border-radius:0;
+.filter-bar button{ flex:0 0 auto; font:700 14px var(--sans); padding:6px 14px; border-radius:0;
   cursor:pointer; color:var(--muted); background:#fff; border:1px solid var(--line2); transition:all .15s; }
 .filter-bar button:hover{ color:var(--ink); }
 .filter-bar button.on{ color:var(--ink); border-color:var(--brand); background:var(--brand-tint); }
 .fgroup[hidden]{ display:none; }
 
 .sort-bar{ display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-bottom:11px; position:relative; z-index:5; }
-.sort-btn{ font:700 12px var(--sans); padding:7px 15px; border-radius:0; cursor:pointer;
+.sort-btn{ font:700 14px var(--sans); padding:7px 15px; border-radius:0; cursor:pointer;
   color:var(--ink); background:#fff; border:1px solid var(--line2); transition:all .15s; }
 .sort-btn:hover{ background:#fafafa; }
 .sort-btn.on{ color:var(--ink); border-color:var(--brand); background:var(--brand-tint); }
 .sort-btn:disabled{ opacity:.5; cursor:default; }
-.sort-status{ font-size:11.5px; color:var(--muted); font-weight:600; }
+.sort-status{ font-size:13.5px; color:var(--muted); font-weight:600; }
 .sort-status.warn{ color:var(--brand-dk); }
 .dist-badge{ margin-right:auto; align-self:center; display:inline-flex; align-items:center; gap:4px;
-  font:800 11px var(--sans); padding:4px 10px; border-radius:0; white-space:nowrap;
+  font:800 13px var(--sans); padding:4px 10px; border-radius:0; white-space:nowrap;
   color:#9c3100; background:var(--brand-tint); border:1px solid var(--brand-dk); }
 .dist-badge.near{ color:#9c3100; }
 .flat-grid{ margin-bottom:13px; }
@@ -237,14 +237,14 @@ details.acc[open] > summary{ border-bottom:1px solid var(--line); }
   border-top:3px solid var(--brand); padding:18px 18px calc(16px + env(safe-area-inset-bottom));
   box-shadow:0 -10px 40px rgba(0,0,0,.25); animation:pkUp .22s ease-out; }
 @keyframes pkUp{ from{ transform:translateY(100%); } to{ transform:none; } }
-.pk-title{ font-size:15px; font-weight:800; text-align:center; }
-.pk-dest{ font-size:12px; color:var(--muted); text-align:center; margin:7px 0 15px; line-height:1.5; }
+.pk-title{ font-size:17px; font-weight:800; text-align:center; }
+.pk-dest{ font-size:14px; color:var(--muted); text-align:center; margin:7px 0 15px; line-height:1.5; }
 .pk-btn{ display:flex; flex-direction:column; gap:1px; text-decoration:none; color:var(--ink);
   background:#fff; border:1px solid var(--line2); border-radius:0; padding:12px 15px;
-  margin-bottom:9px; font-size:14.5px; font-weight:700; transition:background .15s; }
+  margin-bottom:9px; font-size:16.5px; font-weight:700; transition:background .15s; }
 .pk-btn:hover{ background:#fafafa; }
-.pk-btn small{ font-size:11px; color:var(--muted); font-weight:600; }
-.pk-copy,.pk-cancel{ width:100%; font:700 13.5px var(--sans); border-radius:0; padding:11px;
+.pk-btn small{ font-size:13px; color:var(--muted); font-weight:600; }
+.pk-copy,.pk-cancel{ width:100%; font:700 15.5px var(--sans); border-radius:0; padding:11px;
   margin-top:4px; cursor:pointer; transition:background .15s; }
 .pk-copy{ border:1px solid var(--brand-dk); background:var(--brand-tint); color:#9c3100; }
 .pk-cancel{ border:1px solid var(--line2); background:#fff; color:var(--muted); }
@@ -258,32 +258,50 @@ details.acc[open] > summary{ border-bottom:1px solid var(--line); }
   border-top:3px solid var(--brand); padding:20px 20px calc(16px + env(safe-area-inset-bottom));
   background:#fff; box-shadow:0 -10px 40px rgba(0,0,0,.28); animation:pkUp .22s ease-out; }
 .sh-hd{ display:flex; align-items:center; gap:9px; flex-wrap:wrap; flex:0 0 auto; }
-.sh-name{ font-size:17px; font-weight:800; }
-#stTag{ font:700 11px var(--sans); padding:2px 9px; border:1px solid var(--brand-dk);
+.sh-name{ font-size:19px; font-weight:800; }
+#stTag{ font:700 13px var(--sans); padding:2px 9px; border:1px solid var(--brand-dk);
   color:#9c3100; background:var(--brand-tint); }
-.sh-addr{ font-size:11.5px; color:var(--muted); margin-top:5px; font-weight:600; flex:0 0 auto; }
+.sh-addr{ font-size:13.5px; color:var(--muted); margin-top:5px; font-weight:600; flex:0 0 auto; }
 .sh-body{ overflow-y:auto; margin-top:13px; flex:1; min-height:0; }
-.sh-intro{ font-size:13px; line-height:1.8; overflow-wrap:anywhere; }
+/* ══ 景点图片轮播（瑞士风：硬边/白底/国际橙） ══ */
+.sh-gal{ margin-bottom:14px; border:1px solid var(--ink); background:#fff; }
+.gal-stage{ position:relative; width:100%; aspect-ratio:3/2; background:#f2f2f2; overflow:hidden; }
+.gal-stage img{ width:100%; height:100%; object-fit:cover; display:block; }
+.gal-nav{ position:absolute; top:50%; transform:translateY(-50%); width:34px; height:44px;
+  border:0; border-radius:0; background:rgba(21,21,21,.78); color:#fff; font:700 26px/1 var(--sans);
+  cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+.gal-nav:hover{ background:var(--brand); }
+.gal-prev{ left:0; } .gal-next{ right:0; }
+.gal-count{ position:absolute; left:9px; top:9px; font:800 12.5px var(--mono);
+  background:var(--brand); color:#fff; padding:3px 7px; letter-spacing:.5px; }
+.gal-bar{ display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:7px 10px; border-top:1px solid var(--line2); min-height:32px; }
+.gal-cap{ font-size:13px; color:var(--ink); font-weight:700; }
+.gal-dots{ display:flex; gap:5px; flex:0 0 auto; }
+.gal-dots button{ width:14px; height:6px; border:0; border-radius:0; padding:0;
+  background:var(--line2); cursor:pointer; }
+.gal-dots button.on{ background:var(--brand); }
+.sh-intro{ font-size:15px; line-height:1.8; overflow-wrap:anywhere; }
 .sh-hist{ display:flex; flex-direction:column; gap:9px; }
-.sh-hist p{ font-size:12.5px; line-height:1.8; margin:0; padding-left:11px;
+.sh-hist p{ font-size:14.5px; line-height:1.8; margin:0; padding-left:11px;
   border-left:2px solid var(--brand); overflow-wrap:anywhere; }
 .sh-sec{ margin-top:15px; }
-.sh-lb{ font-size:12px; font-weight:800; color:var(--brand-dk); margin-bottom:7px;
+.sh-lb{ font-size:14px; font-weight:800; color:var(--brand-dk); margin-bottom:7px;
   display:flex; align-items:center; gap:6px; }
 .sh-lb::before{ content:""; width:4px; height:12px; background:var(--brand); }
 .sh-hl{ list-style:none; display:flex; flex-direction:column; gap:7px; margin:0; padding:0; }
-.sh-hl li{ font-size:12.5px; line-height:1.7; padding-left:16px; position:relative; }
+.sh-hl li{ font-size:14.5px; line-height:1.7; padding-left:16px; position:relative; }
 .sh-hl li::before{ content:""; position:absolute; left:3px; top:8px; width:6px; height:6px;
   background:var(--brand); }
 .sh-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin-top:15px;
   border:1px solid var(--line2); }
 .sh-cell{ padding:9px 11px; border-right:1px solid var(--line); text-align:center; }
 .sh-cell:last-child{ border-right:0; }
-.sh-k{ font-size:10.5px; color:var(--muted); font-weight:700; }
-.sh-v{ font-size:12.5px; font-weight:800; margin-top:2px; }
-.sh-tip{ font-size:12.5px; line-height:1.75; padding:11px 14px; border-radius:0; margin-top:15px;
+.sh-k{ font-size:12.5px; color:var(--muted); font-weight:700; }
+.sh-v{ font-size:14.5px; font-weight:800; margin-top:2px; }
+.sh-tip{ font-size:14.5px; line-height:1.75; padding:11px 14px; border-radius:0; margin-top:15px;
   background:var(--brand-tint); border:1px solid var(--brand-dk); color:#7a2e00; font-weight:600; }
-.sh-src{ font-size:10.5px; color:var(--muted); margin-top:10px; line-height:1.6; }
+.sh-src{ font-size:12.5px; color:var(--muted); margin-top:10px; line-height:1.6; }
 .sh-act{ display:flex; gap:9px; margin-top:15px; flex:0 0 auto; }
 .sh-act .pk-copy{ flex:1; margin-top:0; }
 .sh-act .nav-btn{ flex:1; justify-content:center; }
@@ -291,37 +309,37 @@ details.acc[open] > summary{ border-bottom:1px solid var(--line); }
 /* ══ 美食「推荐菜」折叠 ══ */
 .dish{ margin-top:9px; border:1px solid var(--line2); border-radius:0; background:#fff; overflow:hidden; }
 .dish > summary{ list-style:none; cursor:pointer; padding:9px 12px; display:flex;
-  align-items:center; gap:8px; font-size:11.5px; font-weight:800; color:var(--brand-dk); }
+  align-items:center; gap:8px; font-size:13.5px; font-weight:800; color:var(--brand-dk); }
 .dish > summary::-webkit-details-marker{ display:none; }
 .dish > summary .d-lb{ flex:0 0 auto; }
-.dish > summary .d-inline{ font-size:11.5px; font-weight:600; color:var(--muted);
+.dish > summary .d-inline{ font-size:13.5px; font-weight:600; color:var(--muted);
   flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .dish[open] > summary .d-inline{ display:none; }
-.dish > summary .d-ar{ font-size:10px; color:var(--muted); transition:transform .2s; flex:0 0 auto; }
+.dish > summary .d-ar{ font-size:12px; color:var(--muted); transition:transform .2s; flex:0 0 auto; }
 .dish[open] > summary .d-ar{ transform:rotate(180deg); }
 .d-list{ list-style:none; padding:0 12px 10px; display:flex; flex-direction:column; gap:6px; margin:0; }
-.d-list li{ font-size:12px; line-height:1.65; padding-left:15px; position:relative; }
+.d-list li{ font-size:14px; line-height:1.65; padding-left:15px; position:relative; }
 .d-list li::before{ content:""; position:absolute; left:2px; top:7px; width:5px; height:5px;
   background:var(--brand); }
-.d-tip{ font-size:11.5px; line-height:1.7; padding:9px 12px 11px; color:#7a2e00;
+.d-tip{ font-size:13.5px; line-height:1.7; padding:9px 12px 11px; color:#7a2e00;
   border-top:1px dashed var(--line); font-weight:600; overflow-wrap:anywhere; }
 
 /* ══ 提示 / 注意事项 ══ */
-.note{ font-size:13px; padding:11px 15px; border-radius:0; margin-top:11px;
+.note{ font-size:15px; padding:11px 15px; border-radius:0; margin-top:11px;
   background:var(--brand-tint); border:1px solid var(--brand-dk); border-left:4px solid var(--brand-dk);
   color:#7a2e00; font-weight:600; position:relative; z-index:5; overflow-wrap:anywhere; }
-.tip{ font-size:13px; padding:11px 15px; border-radius:0; margin-top:11px;
+.tip{ font-size:15px; padding:11px 15px; border-radius:0; margin-top:11px;
   background:#f6f6f6; border:1px solid var(--line2); border-left:4px solid var(--ink);
   color:var(--ink); font-weight:600; position:relative; z-index:5; overflow-wrap:anywhere; }
 .tip b,.note b{ font-weight:800; }
 
 ul.plain{ list-style:none; display:flex; flex-direction:column; gap:9px; position:relative; z-index:5; margin:0; padding:0; }
-ul.plain li{ font-size:13.5px; padding-left:20px; position:relative; }
+ul.plain li{ font-size:15.5px; padding-left:20px; position:relative; }
 ul.plain li::before{ content:""; position:absolute; left:4px; top:9px;
   width:7px; height:7px; background:var(--brand); }
 ul.plain li b{ font-weight:800; }
 
-footer{ text-align:center; font-size:11.5px; color:var(--muted);
+footer{ text-align:center; font-size:13.5px; color:var(--muted);
   padding:6px 0 0; line-height:1.9; border-top:1px solid var(--line2); margin-top:8px; }
 
 /* ═══════════════════════════════════════════════════════════
@@ -355,15 +373,15 @@ footer{ text-align:center; font-size:11.5px; color:var(--muted);
   .wrap{ padding:18px 14px 44px; gap:15px; }
   .pad{ padding:19px 17px 21px; }
   .hero{ padding:23px 20px 21px; }
-  .hero h1{ font-size:23px; }
+  .hero h1{ font-size:25px; }
   .tabbar{ top:0; }
-  .tabbar button{ padding:10px 3px; font-size:12px; gap:3px; }
+  .tabbar button{ padding:10px 3px; font-size:14px; gap:3px; }
   .tabbar .tl{ display:none; }
   .tabbar .tmini{ display:inline; }
-  .tabbar .tn{ font-size:10px; }
+  .tabbar .tn{ font-size:12px; }
   .slot{ flex-direction:column; gap:4px; }
   .slot .tm{ width:auto; padding:2px 11px; }
-  table{ font-size:12.5px; }
+  table{ font-size:14.5px; }
   thead th,tbody td{ padding:9px 10px; }
   /* 推荐菜预览：窄屏独占一行拿整行宽度 */
   .dish > summary{ flex-wrap:wrap; row-gap:4px; }
@@ -371,10 +389,28 @@ footer{ text-align:center; font-size:11.5px; color:var(--muted);
   /* 筛选栏：换行成 4 列网格，全部可见 */
   .filter-bar{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px;
     overflow:visible; padding:2px 2px 8px; }
-  .filter-bar button{ width:100%; min-width:0; padding:7px 2px; font-size:11.5px; white-space:nowrap; }
+  .filter-bar button{ width:100%; min-width:0; padding:7px 2px; font-size:13.5px; white-space:nowrap; }
 }
 @media (prefers-reduced-motion: reduce){ *,*::before,*::after{ animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
 
+/* ══ 字号放大后手机端防溢出加固 ══ */
+@media (max-width:600px){
+  .wcard{ padding:12px 4px 11px; }
+  .wcard .wd{ font-size:11px; letter-spacing:0; }
+  .wcard .wt{ font-size:15px; }
+  .wcard .wt i{ font-size:12px; }
+  .wcard .wc{ font-size:11px; line-height:1.4; }
+  .wcard .wi{ font-size:21px; }
+  .tabbar button{ padding:10px 2px; font-size:14px; }
+  .tabbar .tn{ font-size:11px; }
+  .hero h1{ font-size:25px; }
+  .chip{ font-size:13px; }
+  .sec-hd .tail{ font-size:12px; }
+  .sh-k{ font-size:11px; } .sh-v{ font-size:13px; }
+  .gal-cap{ font-size:11px; } .gal-count{ font-size:11px; }
+  table{ font-size:14px; }
+  .filter-bar button{ font-size:13px; padding:7px 9px; }
+}
 </style>
 </head>
 <body data-datum="gcj02">
@@ -396,7 +432,7 @@ footer{ text-align:center; font-size:11.5px; color:var(--muted);
       <div class="meta">
         <span class="chip">👥 <b>2 人</b> 同行</span>
         <span class="chip">🚄 <b>高铁</b> 往返</span>
-        <span class="chip">🏨 <b>西街开元寺店</b> 民宿</span>
+        <span class="chip">🏨 <b>泉州录莳民宿</b></span>
         <span class="chip">🚌 <b>小白车</b> + 网约车</span>
         <span class="chip">🍜 <b>29</b> 家美食清单</span>
       </div>
@@ -477,19 +513,19 @@ footer{ text-align:center; font-size:11.5px; color:var(--muted);
       <div class="glints"></div>
       <div class="on-glass">
         <div class="sec-hd"><span class="sec-no">3</span><h2>住宿</h2>
-          <span class="tail">2 晚 · 西街开元寺店</span></div>
+          <span class="tail">2 晚 · 泉州录莳民宿</span></div>
         <div class="lite card">
-          <div class="ch"><span class="cn">安可*南法夏日花园设计师民宿</span><span class="tag mint">鲤城区</span></div>
+          <div class="ch"><span class="cn">泉州录莳民宿</span><span class="tag mint">民宿</span></div>
           <div class="crow"><span class="tag gray">12/27 – 12/29 · 2 晚</span>
-            <span class="tag brand">西街开元寺店</span></div>
-          <div class="cdesc">泉州市鲤城区西街开元寺附近。位置在古城核心，步行可达西街与开元寺，夜游回来方便。</div>
+            <span class="tag brand">地址待补录</span></div>
+          <div class="cdesc">地址待补录。订房确认后请填入实际门牌与位置，导航按钮将按店名唤起地图搜索。</div>
           <div class="kv"><span class="kk">入住 / 退房</span><span class="vv">12/27 晚入住 · 12/29 中午退房</span></div>
           <div class="kv"><span class="kk">价格</span><span class="vv">原规划未记录</span></div>
           <div class="card-act"><button class="nav-btn" type="button"
-            data-name="安可*南法夏日花园设计师民宿"
-            data-dest="安可*南法夏日花园设计师民宿 泉州市鲤城区西街开元寺附近">📍 导航到民宿</button></div>
+            data-name="泉州录莳民宿"
+            data-dest="泉州录莳民宿">📍 导航到民宿</button></div>
         </div>
-        <div class="tip">💡 <b>提示：</b>民宿在古城内，夜间 22:00 后到达建议提前跟店家说一声；
+        <div class="tip">💡 <b>提示：</b>夜间 22:00 后到达建议提前跟店家说一声；
           石板路不便拖箱，行李尽量轻装。</div>
       </div>
     </div>
@@ -522,7 +558,7 @@ footer{ text-align:center; font-size:11.5px; color:var(--muted);
         <ul class="plain">
           <li><b>去程</b> 深圳光明城站 → 泉州站 · 12/27（周日）· 原班次 17:12 发车 / 21:29 抵达 <span class="tag gray">时刻待按新日期重订</span>
             <span class="tag mint">车程约 4 小时 17 分</span></li>
-          <li><b>接驳</b> 出站打车 / 网约车至西街民宿，约 30–40 分钟</li>
+          <li><b>接驳</b> 出站打车 / 网约车至泉州录莳民宿（车程以实际地址为准）</li>
           <li><b>回程</b> 泉州站 → 深圳光明城站 · 12/29（周二）· 原班次 16:32 发车 <span class="tag gray">时刻待按新日期重订</span>
             <span class="tag mint">建议 14:00 后从古城出发去车站</span></li>
         </ul>
@@ -548,7 +584,7 @@ footer{ text-align:center; font-size:11.5px; color:var(--muted);
             <div class="slot"><span class="tm eve">21:29</span><span class="tx">
               <b>抵达泉州站</b> · 高铁到达（深圳光明城 17:12 发车，车程约 4 小时 17 分），出站后打车/网约车前往民宿，车程约 30-40 分钟。</span></div>
             <div class="slot"><span class="tm eve">22:10</span><span class="tx">
-              <b>入住民宿</b> · 安可*南法夏日花园设计师民宿（西街开元寺店），稍作休整。</span></div>
+              <b>入住民宿</b> · 泉州录莳民宿，稍作休整。</span></div>
             <div class="slot"><span class="tm eve">22:40</span><span class="tx">
               <b>晚餐 / 夜宵：姜母鸭 · 沙茶火锅</b> · 夜已深，就近选斯丹姜母鸭（涂门街总店，营业较晚）或巷仔阿花沙茶火锅（西街夜市），都在古城内。</span></div>
             <div class="slot"><span class="tm eve">23:30</span><span class="tx">
@@ -616,7 +652,7 @@ footer{ text-align:center; font-size:11.5px; color:var(--muted);
               <tr><td>高铁往返</td><td class="num">原规划未记录</td>
                 <td>深圳光明城 ↔ 泉州，建议按实际购票金额补入</td></tr>
               <tr><td>住宿</td><td class="num">原规划未记录</td>
-                <td>安可民宿 2 晚，建议按实际订房金额补入</td></tr>
+                <td>泉州录莳民宿 2 晚，建议按实际订房金额补入</td></tr>
             </tbody>
           </table>
         </div>
@@ -1329,7 +1365,8 @@ footer{ text-align:center; font-size:11.5px; color:var(--muted);
 
   <footer>
     泉州 · 12.27–12.29 旅行指南 ｜ 点「导航」→ 选地图 App → 直接跳转本机导航<br>
-    数据来源：3 篇小红书图文 + 29 篇美食笔记 + 腾讯地图/携程（德文虾仔面）+ 多源天气 · 更新 2026-12-25
+    数据来源：3 篇小红书图文 + 29 篇美食笔记 + 腾讯地图/携程（德文虾仔面）+ 多源天气 · 更新 2026-12-25<br>
+    景点图片来自网络公开资料，版权归原作者所有，仅作行程参考；不凡鲜花园艺为花艺氛围示意
   </footer>
 
 </div>
@@ -1357,6 +1394,15 @@ footer{ text-align:center; font-size:11.5px; color:var(--muted);
     </div>
     <div class="sh-addr" id="stAddr"></div>
     <div class="sh-body">
+      <div class="sh-gal" id="stGal">
+        <div class="gal-stage" id="galStage">
+          <img id="galImg" alt="景点实景">
+          <button class="gal-nav gal-prev" id="galPrev" type="button" aria-label="上一张">‹</button>
+          <button class="gal-nav gal-next" id="galNext" type="button" aria-label="下一张">›</button>
+          <span class="gal-count" id="galCount"></span>
+        </div>
+        <div class="gal-bar"><span class="gal-cap" id="galCap"></span><span class="gal-dots" id="galDots"></span></div>
+      </div>
       <div class="sh-intro" id="stIntro"></div>
       <div class="sh-sec" id="stHistSec">
         <div class="sh-lb">历史文化</div>
@@ -1508,7 +1554,7 @@ footer{ text-align:center; font-size:11.5px; color:var(--muted);
   });
 })();
 
-window.__SIGHTS = [{"name":"开元寺","address":"泉州市鲤城区西街176号","tag":"必去","reason":"东西塔震撼、古船馆宋代沉船别错过；节假日红墙拍照人多，想安静要早到。","intro":"始建于唐垂拱二年（686 年），福建规模最大的佛教寺院，世界文化遗产，有「闽南第一古刹」之称。寺内古榕蔽日，东西双塔历经千年风雨依然矗立。","highlights":["东西塔（镇国塔、仁寿塔）——中国现存最高的宋代石塔，泉州城市地标","大雄宝殿 24 尊飞天乐伎浮雕","甘露戒坛（佛教艺术瑰宝）","千年古桑、印度教石柱遗存","古船馆·宋代沉船（别错过）"],"hours":"6:30–17:30","ticket":"免费","duration":"1–2 小时","stip":"语料原话「红墙、古榕、石塔，穿浅色衣服更出片」「节假日红墙拍照人多，想安静要早到」。笔记提示有 17:00 前后就闭园的情况，别踩着点去。","ssrc":"语料 note_02/note_28 + 携程/去哪儿/头条多源核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["唐垂拱二年（686 年）创寺，10 世纪极盛、主体格局定型于 13 世纪，是宋元泉州规模最大、官方地位最突出的佛教寺院。1982 年列为全国重点文物保护单位，2021 年作为「泉州：宋元中国的世界海洋商贸中心」22 处遗产点之一列入《世界遗产名录》。","东西塔是泉州的精神象征：东塔镇国塔始建于唐咸通六年（865 年），西塔仁寿塔于南宋绍定元年（1228 年）改石塔、历时十年建成；两塔曾在 1604 年 8 级大地震中屹立不倒，代表宋代中国乃至东亚石构建筑的最高水平。塔身浮雕题材多元，甚至可见印度教元素与手持戒刀的孙悟空像。","寺内大雄宝殿的飞天乐伎浮雕、千年古桑与印度教石柱，共同见证宋元海洋贸易带来的经济繁荣与文化共存——这里不只是佛寺，更是「世界宗教博物馆」的缩影。"]},{"name":"承天寺","address":"泉州市鲤城区南俊路84号","tag":"必去","reason":"比开元寺清静很多，藏在闹市，大榕树遮天蔽日。","intro":"藏在闹市里的清幽禅院，人少安静、绿树成荫。笔记原话「我最喜欢的一个寺庙，闹中取静，绿树成荫心情舒畅」。","highlights":["遮天蔽日的大榕树","放生池与闽南园林式寺院格局","闹市中的静谧氛围（比开元寺清静太多）"],"hours":"约 8:00–17:00（未获官方确认，出行前复核）","ticket":"免费（古城寺庙多为免费，以现场为准）","duration":"30–45 分钟","stip":"适合走累了来放空。旁边有巴浪鱼咖啡馆（承天寺店），两层老屋改造、冷萃口碑好，可歇脚。","ssrc":"语料 note_28 + 联网核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["原为五代清源军节度使留从效的南园故址，南唐保大末年至中兴初年（957–958 年）建寺，初名「南禅寺」，北宋景德四年（1007 年）赐名承天寺；因山门「月台」匾额又名月台寺，与开元寺、崇福寺并称「泉州三大丛林」。现存建筑主要为清康熙三十年（1692 年）重修。","山门内甬道北壁嵌有「古铸钱遗址」碑：五代闽国王延曦曾在此设铸币场，1994 年出土成批「永隆通宝」陶钱范——古刹地下还压着一段闽国金融史。","寺内保存七座宋代石塔与石经幢，放生池旁有「飞来塔」传说；宋代太守王十朋曾题「十奇」诗、明代张瑞图书写刻石。近代弘一法师、广钦和尚曾在此驻锡，古榕蔽日的「城市山林」气质至今未改。"]},{"name":"关岳庙","address":"泉州市鲤城区涂门街186-196号","tag":"必去","reason":"香火旺、建筑漂亮、剪瓷雕夜景美，感受热烈的世俗信仰。","intro":"通淮关岳庙，供奉关羽与岳飞双圣，福建现存规模最大、香火最盛的武庙，闽南民间信仰中心，有「闽南雕刻艺术博物馆」之誉。","highlights":["屋顶剪瓷雕，极其华丽（记得抬头看）","大殿龙柱与门神彩绘","入夜灯光下的庙宇夜景"],"hours":"6:00–18:00","ticket":"免费","duration":"1 小时","stip":"语料原话「香火最旺，听说求事业财运最灵」。参拜有讲究：先门外拜天公 → 关羽的赤兔马 → 岳飞的雪青骐骥 → 最后武成殿主祭关圣。傍晚去连夜景一起看。","ssrc":"语料 note_28 + 携程/头条核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["位于古通淮街（今涂门街），相传始于南唐至宋，始建年代无考，最早文献记载为明嘉靖年间长史李一德重修。宋神宗敕封关羽为帝，清沿称关帝庙；民国三年（1914 年）奉令关帝、岳飞合祀，改称「通淮关岳庙」。","三座庙宇横向并列（忠义堂、武成殿、崇先殿），闽南砖木石混合结构，燕尾脊高翘、剪瓷雕华丽，2005 年列为福建省级文物保护单位，「关岳信俗」列入福建省非遗名录。香火分灵遍及中国台湾、港澳与东南亚，堪称「泉州第一庙」。","与一路之隔的清净寺（伊斯兰）、府文庙（儒家）相邻，涂门街因此成为泉州「多元宗教共处一条街」最直观的样本。"]},{"name":"西街","address":"泉州市鲤城区西街","tag":"顺路逛","reason":"泉州最有名的老街，但主街小吃重复；建议拐进旁边小巷子找吃的。","intro":"全长约 1700 米，东起钟楼、西至城西路，是泉州现存最古老的街道，保留大量闽南红砖古厝、骑楼与番仔楼，有「泉州古城活化石」之称。","highlights":["钟楼（十字路口地标，随手拍都出片）","莓超疯天台：双塔 + 落日，必拍","主街之外的小巷：象峰巷、金鱼巷、裴巷","一路吃过去：润饼菜、面线糊、醋肉、四果汤"],"hours":"全天开放，店铺多为 9:00–22:00","ticket":"免费","duration":"2–3 小时","stip":"⚠️ 语料原话「西街主街小吃重复且偏游客，拐进旁边小巷子找吃的更地道」。傍晚从天台往西拍双塔剪影效果最好；白天步行，傍晚可骑共享车。","ssrc":"语料 note_02/note_16 + 携程/去哪儿核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["泉州最早开发的街道之一，宋代已见证「市井十洲人」的盛况，与开元寺相依相生，至今仍是保存最完整的古街区之一，老字号与历史建筑密集。","东西向主街的西段故名「西街」，与东街在钟楼交汇；钟楼由南安籍工程师雷文铨于 1934 年设计建成，是古城「十字形城市框架」的地标。","主街之外，象峰巷、金鱼巷、裴巷等支巷保留闽南红砖古厝、骑楼与番仔楼，老铺与新店共生，是世遗古城「见人见物见生活」的活态切片。"]},{"name":"中山路","address":"泉州市鲤城区中山路","tag":"顺路逛","reason":"闽南骑楼老街，适合边走边吃，夜间也很美。","intro":"闽南骑楼老街，南洋风情，老字号云集。语料原话「骑楼 + 老铺，适合扫街」，是边走边吃的一条线。","highlights":["连绵骑楼建筑群","金鱼巷（值得拐进去）","老字号店铺与夜间霓虹"],"hours":"全天开放，店铺多为 9:00–22:00","ticket":"免费","duration":"1–2 小时","stip":"从钟楼往南走接中山南路，夜里的骑楼比白天更有味道。语料里有人专门推荐「晚上去中山路美食街，面线糊 + 海蛎煎 + 润饼菜」。","ssrc":"语料 note_20/note_06 + 评论 + 联网核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["文脉可溯至唐代南大街，元至正十二年（1352 年）拓城后「可容十四匹马齐驱」，是贯穿古城南北千年的商业中轴；1960 年董必武来泉留下「东西两座塔，南北一条街」之句。","1922 年泉州市政局拆城辟路，由南洋华侨投资、工程师雷文铨主持设计施工，1923 年动工分段建设、1935 年钟楼落成后基本全线竣工，为纪念孙中山改名中山路。沿街「五脚架」廊柱式骑楼融合南洋建筑语汇与闽南红砖工艺，是中西合璧的典范。","全长约 2.5 公里，是我国保存最完整的连排式骑楼商业街；2001 年获联合国教科文组织「亚太地区遗产保护优秀奖」，2010 年入选「中国十大历史文化名街」，2019 年《泉州市中山路骑楼建筑保护条例》施行。"]},{"name":"天后宫","address":"泉州市鲤城区南门天后路","tag":"顺路去","reason":"福建最大妈祖庙，闽南民俗文化浓厚，二三十分钟可逛完。","intro":"始建于南宋庆元二年（1196 年），中国现存规模最大、规格最高的妈祖庙，郑和下西洋前均在此祭拜，是闽南人航海贸易的精神地标。","highlights":["牌楼式山门、古戏台、拜庭","天后殿金身妈祖神像","石雕里的船锚、海浪纹等海洋元素","对面的德济门遗址（顺路）"],"hours":"约 7:00–18:00（各源 7:30–17:30 也有，以现场为准）","ticket":"免费","duration":"1 小时","stip":"出来就是秉正堂石花膏（天后路总店），逛完直接吃四果汤。农历三月廿三妈祖诞辰前后有庙会。","ssrc":"语料 note_28 + 携程/去哪儿核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["始建于南宋庆元二年（1196 年），初名「顺济宫」，是宋元时期起源于泉州本地的海神妈祖祭祀建筑，也是世界范围妈祖信仰的重要传播中心。1988 年列为全国重点文物保护单位，2021 年列入世遗 22 处遗产点。","宫庙位于古城南端，南临晋江与德济门遗址（南宋 1230 年始建、元 1352 年拓建）、顺济桥遗址，是出海者祭拜妈祖后经江口码头、石湖码头扬帆海外的第一站，见证民间信仰与国家意志共同推动海洋贸易。","现存前殿后寝布局保留 16 世纪之前特征，山门飞檐剪瓷雕、龙柱为闽南工艺代表；中国台湾及东南亚许多妈祖庙皆由此「分灵」。"]},{"name":"清净寺","address":"泉州市鲤城区涂门街108-110号","tag":"注意穿着","reason":"伊斯兰古寺、异域风情；勿穿短裤短裙拖鞋。","intro":"又称艾苏哈卜大清真寺，中国现存最古老的伊斯兰教寺，宋元时期阿拉伯商人的宗教圣地，海丝路上多元文化共存的见证，有「世界宗教建筑的一朵奇花」之誉。","highlights":["门楼：阿拉伯文浮雕与几何图案","奉天坛遗址","阿拉伯文碑刻","明善堂：闽南风格与伊斯兰元素混搭"],"hours":"约 9:00–17:15（各源 7:30–17:45 均有，以现场为准）","ticket":"3 元","duration":"1 小时","stip":"⚠️ 穿着硬要求：女性需及膝长裤/长裙，男性不可袒胸露背，短裤、短裙、拖鞋都不行。隔壁就是斯丹姜母鸭涂门街总店，可连着吃。","ssrc":"语料（穿着要求）+ 携程/去哪儿/头条核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["阿拉伯名「艾苏哈卜寺」，始建于北宋大中祥符二年（1009 年），位于当时泉州南墙外的「蕃坊」——波斯、阿拉伯穆斯林商人聚居区。1961 年列入首批全国重点文物保护单位，也是世遗 22 处遗产点之一，为中国现存最古老的伊斯兰教寺院之一。","元大德十四年（1310 年）由穆斯林主导修缮，奠定现存主体格局。门楼为典型西亚伊斯兰石构风格，奉天坛原穹顶在 1604 年泉州大地震中倒塌，仅余石柱与残墙，仍可见昔日规模。","与涂门街上的府文庙、关岳庙比邻而立：一条街容纳儒、伊斯兰与民间信仰，正是宋元泉州「涨海声中万国商」与多元社群共存的实物证据。"]},{"name":"五店市传统街区","address":"泉州市晋江市梅岭街道五店市","tag":"备选","reason":"闽南红砖古厝建筑群，适合拍照打卡；距古城约 30 分钟车程。","intro":"位于晋江老城区青阳核心，占地 126 亩、特色建筑 132 栋，是一片有 1300 多年历史的红砖古厝建筑群。百亩闽南古厝与摩天玻璃幕墙隔街相望，随手一拍就是半部闽南建筑史。","highlights":["蔡氏家庙：千年宗祠，红墙黛瓦挂满状元匾额","庄氏家庙：与蔡氏齐名的闽南宗祠典范","柳青新宅：民国华侨豪宅改造的「最美星巴克」","雁塔：五店市标志性地标","涴然别墅：中西合璧的民国洋楼"],"hours":"全天开放（24 小时）","ticket":"街区免费；民俗馆、岁时节庆馆需另购票","duration":"3–4 小时（半日）","stip":"距古城约 30 分钟车程，适合「想拍照」那天专门去。公交晋江 11/17/18/22 路到「五店市站」步行 2 分钟。行程里它与「古城补漏」是二选一。","ssrc":"携程攻略 + 福建省文旅厅（fjta.com）核实；语料 0 提及；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["晋江青阳的古老别称。相传唐开元年间蔡氏五人在青阳山下官道开五间饮食店，故称「五店市」；明代《青阳志》亦记作「吴店市」，两种说法并存。这里是晋江城区的发源地，已有 1300 余年历史。","街区占地 126 亩，保存 132 栋明清、民国至现代闽南建筑，有「皇宫起」红砖古厝、出砖入石墙体、燕尾脊与中西合璧洋楼，被誉为「闽南建筑博物馆」，2013 年「五店建筑群」列为福建省级文保。","蔡氏家庙、庄氏家庙是东南亚及中国台湾乡亲寻根谒祖的纽带；柳青新宅（1935）、涴然别墅等承载侨乡记忆。现为国家 4A 级景区、首批国家级旅游休闲街区。"]},{"name":"洛阳桥","address":"泉州市洛江区万安街道洛阳桥","tag":"备选","reason":"国内四大古桥之一，退潮可看桥墩牡蛎；距古城较远。","intro":"又名万安桥，北宋皇祐五年始建、历时六年建成，中国现存最古老的跨海梁式石桥，中国古代四大名桥之一，有「海内第一桥」之誉。泉州谚语：「站着像东西塔，躺着像洛阳桥」。","highlights":["桥上石雕","「种蛎固基」——古人用牡蛎加固桥基的生物工程智慧","红树林与白鹭，日落时分极美"],"hours":"全天开放","ticket":"免费","duration":"1 小时","stip":"清晨或傍晚光线最柔和；退潮时能更清楚地看到桥墩上的牡蛎。在洛江区，离古城较远，建议专门安排半天。","ssrc":"携程/头条核实 + 语料（行程备选）；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["原名万安桥，位于洛阳江入海口，北宋皇祐五年（1053 年）动议，嘉祐四年（1059 年）十二月由泉州太守蔡襄主持建成，历时 6 年 8 个月，是中国现存最早的跨海梁式石桥，《泉州府志》称「海内第一桥」。","现存全长约 731 米、45 座船形桥墩，首创「筏形基础」「浮运悬机架桥」「养蛎固基」三大工艺，被桥梁专家茅以升誉为「中国古代桥梁的状元」，与赵州桥、卢沟桥、广济桥并称中国古代四大名桥。","它连通泉州北上福州、江浙的水陆转运网络，是世遗 22 处遗产点之一、1988 年全国重点文保。桥南蔡襄祠内《万安桥记》碑文、书、镌俱佳，号称「三绝」；民间谚语「站如东西塔，卧如洛阳桥」道尽其在泉州人心中的分量。"]},{"name":"洛伽寺","tag":"不推荐","reason":"远看壮观，实际可逛的不多，周边配套和交通一般。","intro":"石狮的海上寺庙，涨潮时整座庙像浮在海面上，看日落一绝——这也是它在小红书上最出圈的原因。","highlights":["海上寺庙的视觉奇观（涨潮时）","日落"],"hours":"全天（具体以现场为准）","ticket":"免费（以现场为准）","duration":"1–2 小时","stip":"⚠️ 本项目语料把它列进「不推荐」：远看壮观，实际可逛的不多，周边配套和交通一般。除非专门去看日落，否则不建议为它花半天。","ssrc":"语料（红黑榜 OCR 结论）+ 头条核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["位于石狮永宁宫屿岛，四面环海，涨潮时庙宇仿佛浮于海面，以「海上生庙、庙里看海」闻名，主祀观音，呼应闽南滨海渔民出海祈安的信仰传统。","关于始建年代，民间与旅游资料说法不一（有「始建于唐」等提法但缺乏一致史料佐证），现存寺院为依岛礁而建、经近现代重修的格局，具体沿革以寺方现场介绍为准。","与石狮黄金海岸、红塔湾同属永宁滨海线，日落时分飞檐映海最出片；但本攻略原语料将其列入「不推荐」专程前往（可逛内容有限、配套与交通一般），顺路看一眼即可。"]},{"name":"不凡鲜花园艺","address":"泉州市鲤城区新华北路148号","tag":"体验","reason":"逛花市买束花带回去，顺路歇脚；离西街/开元寺不远，可插进行程空档。","intro":"新华北路上的一家鲜花园艺店，主打鲜花、绿植与花艺小物。泉州人日常买花的地方，想给行程加一点生活气，来这里挑一束当季花最合适。","highlights":["当季鲜切花与盆栽绿植","花束可按预算搭配，适合带回民宿拍照","离西湖公园、西街不远，顺路可达"],"hours":"以店铺当日营业时间为准（建议出行前电话确认）","ticket":"免费逛；买花另计","duration":"30–45 分钟","stip":"💡 早上花材最新鲜、品种最全；买完可以顺路去西湖公园或带回西街拍照。地址在新华北路，距培元中学、大寺后一带很近。","ssrc":"用户指定补充点 + 腾讯地图 POI（鲤城区新华北路，花鸟鱼虫类）；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["新华北路上的街角花艺店，并非历史古迹，却接得上泉州延续千年的「簪花」生活传统：蟳埔女簪花围所用的茉莉、素馨等「生花」，地方标准记载多来自近邻花村，买花、簪花早已融入本地日常。","作为行程中的「体验」点，它适合在开元寺、西街逛累之后顺路挑一束当季鲜花，把世遗古城的厚重感，掺进一点具体的市井生活气。"]},{"name":"双囍簪花化妆摄影体验馆","address":"泉州市鲤城区泮宫内12号","tag":"体验","reason":"来泉州必做的事之一：簪花围 + 妆造 + 拍照，一整套下来两小时搞定。","intro":"位于府文庙旁的泮宫内，做蟳埔女簪花围妆造与旅拍。衣服款式多（新中式旗袍、马面裙、蟳埔女装、小娘惹装等），可簪花 + 化妆 + 摄影一条龙，也能只做妆造自己出去拍。","highlights":["簪花围妆造：可看图沟通想要的颜色和风格","服装选择多：旗袍 / 马面裙 / 蟳埔女装 / 小娘惹装","妆造后可穿出去玩一天，按约定时间归还","出片点：泮宫、文庙、金鱼巷、西街"],"hours":"08:00–21:00","ticket":"簪花 + 服装约 40 元起；化妆加约 39 元（人均约 82 元，摄影套餐另计）","duration":"1–2 小时","stip":"💡 建议先电话/线上预约，节假日和下午容易满档；想拍空景就约早场。做完妆造去文庙、金鱼巷、西街拍最好看，光线柔和的傍晚尤其出片。","ssrc":"用户指定补充点 + 腾讯地图 POI（评分 4.6 / 人均 82 / 电话 13625984273）+ 游笔记述核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["体验的是蟳埔女「簪花围」妆造。蟳埔女与惠安女、湄洲女并称福建三大渔女；2008 年 6 月，「蟳埔女习俗」经国务院批准列入第二批国家级非物质文化遗产名录（编号 X-97）。","簪花围以骨笄横插固定圆髻，环戴花串、点缀边花，被誉为「行走的花园」；传统服饰为「大裾衫、阔脚裤、丁香耳坠」，老年妇女所扎红头巾「番巾」则透出海丝文化交融的痕迹。泉州市地方标准记载，蟳埔生花相传源自南宋蒲寿庚在云麓花园引种的茉莉、素馨等西域花木。","馆址在府文庙旁的泮宫内，做完妆造可步行去文庙、金鱼巷、西街取景，比专程前往蟳埔村更省时，也方便把古城动线串成一条线。"]}];
+window.__SIGHTS = [{"name":"开元寺","address":"泉州市鲤城区西街176号","tag":"必去","reason":"东西塔震撼、古船馆宋代沉船别错过；节假日红墙拍照人多，想安静要早到。","intro":"始建于唐垂拱二年（686 年），福建规模最大的佛教寺院，世界文化遗产，有「闽南第一古刹」之称。寺内古榕蔽日，东西双塔历经千年风雨依然矗立。","highlights":["东西塔（镇国塔、仁寿塔）——中国现存最高的宋代石塔，泉州城市地标","大雄宝殿 24 尊飞天乐伎浮雕","甘露戒坛（佛教艺术瑰宝）","千年古桑、印度教石柱遗存","古船馆·宋代沉船（别错过）"],"hours":"6:30–17:30","ticket":"免费","duration":"1–2 小时","stip":"语料原话「红墙、古榕、石塔，穿浅色衣服更出片」「节假日红墙拍照人多，想安静要早到」。笔记提示有 17:00 前后就闭园的情况，别踩着点去。","ssrc":"语料 note_02/note_28 + 携程/去哪儿/头条多源核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["唐垂拱二年（686 年）创寺，10 世纪极盛、主体格局定型于 13 世纪，是宋元泉州规模最大、官方地位最突出的佛教寺院。1982 年列为全国重点文物保护单位，2021 年作为「泉州：宋元中国的世界海洋商贸中心」22 处遗产点之一列入《世界遗产名录》。","东西塔是泉州的精神象征：东塔镇国塔始建于唐咸通六年（865 年），西塔仁寿塔于南宋绍定元年（1228 年）改石塔、历时十年建成；两塔曾在 1604 年 8 级大地震中屹立不倒，代表宋代中国乃至东亚石构建筑的最高水平。塔身浮雕题材多元，甚至可见印度教元素与手持戒刀的孙悟空像。","寺内大雄宝殿的飞天乐伎浮雕、千年古桑与印度教石柱，共同见证宋元海洋贸易带来的经济繁荣与文化共存——这里不只是佛寺，更是「世界宗教博物馆」的缩影。"],"photos":[{"src":"images/s0_1.jpg","cap":"东西塔俯瞰 · 古城中轴"},{"src":"images/s0_2.jpg","cap":"日落时分的开元寺双塔"}]},{"name":"承天寺","address":"泉州市鲤城区南俊路84号","tag":"必去","reason":"比开元寺清静很多，藏在闹市，大榕树遮天蔽日。","intro":"藏在闹市里的清幽禅院，人少安静、绿树成荫。笔记原话「我最喜欢的一个寺庙，闹中取静，绿树成荫心情舒畅」。","highlights":["遮天蔽日的大榕树","放生池与闽南园林式寺院格局","闹市中的静谧氛围（比开元寺清静太多）"],"hours":"约 8:00–17:00（未获官方确认，出行前复核）","ticket":"免费（古城寺庙多为免费，以现场为准）","duration":"30–45 分钟","stip":"适合走累了来放空。旁边有巴浪鱼咖啡馆（承天寺店），两层老屋改造、冷萃口碑好，可歇脚。","ssrc":"语料 note_28 + 联网核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["原为五代清源军节度使留从效的南园故址，南唐保大末年至中兴初年（957–958 年）建寺，初名「南禅寺」，北宋景德四年（1007 年）赐名承天寺；因山门「月台」匾额又名月台寺，与开元寺、崇福寺并称「泉州三大丛林」。现存建筑主要为清康熙三十年（1692 年）重修。","山门内甬道北壁嵌有「古铸钱遗址」碑：五代闽国王延曦曾在此设铸币场，1994 年出土成批「永隆通宝」陶钱范——古刹地下还压着一段闽国金融史。","寺内保存七座宋代石塔与石经幢，放生池旁有「飞来塔」传说；宋代太守王十朋曾题「十奇」诗、明代张瑞图书写刻石。近代弘一法师、广钦和尚曾在此驻锡，古榕蔽日的「城市山林」气质至今未改。"],"photos":[{"src":"images/s1_1.jpg","cap":"古榕蔽日的寺院庭院"},{"src":"images/s1_2.jpg","cap":"红墙殿宇与参天古树"}]},{"name":"关岳庙","address":"泉州市鲤城区涂门街186-196号","tag":"必去","reason":"香火旺、建筑漂亮、剪瓷雕夜景美，感受热烈的世俗信仰。","intro":"通淮关岳庙，供奉关羽与岳飞双圣，福建现存规模最大、香火最盛的武庙，闽南民间信仰中心，有「闽南雕刻艺术博物馆」之誉。","highlights":["屋顶剪瓷雕，极其华丽（记得抬头看）","大殿龙柱与门神彩绘","入夜灯光下的庙宇夜景"],"hours":"6:00–18:00","ticket":"免费","duration":"1 小时","stip":"语料原话「香火最旺，听说求事业财运最灵」。参拜有讲究：先门外拜天公 → 关羽的赤兔马 → 岳飞的雪青骐骥 → 最后武成殿主祭关圣。傍晚去连夜景一起看。","ssrc":"语料 note_28 + 携程/头条核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["位于古通淮街（今涂门街），相传始于南唐至宋，始建年代无考，最早文献记载为明嘉靖年间长史李一德重修。宋神宗敕封关羽为帝，清沿称关帝庙；民国三年（1914 年）奉令关帝、岳飞合祀，改称「通淮关岳庙」。","三座庙宇横向并列（忠义堂、武成殿、崇先殿），闽南砖木石混合结构，燕尾脊高翘、剪瓷雕华丽，2005 年列为福建省级文物保护单位，「关岳信俗」列入福建省非遗名录。香火分灵遍及中国台湾、港澳与东南亚，堪称「泉州第一庙」。","与一路之隔的清净寺（伊斯兰）、府文庙（儒家）相邻，涂门街因此成为泉州「多元宗教共处一条街」最直观的样本。"],"photos":[{"src":"images/s2_1.jpg","cap":"屋脊剪瓷雕 · 闽南工艺"},{"src":"images/s2_2.jpg","cap":"剪瓷雕细部 · 立体大戏"}]},{"name":"西街","address":"泉州市鲤城区西街","tag":"顺路逛","reason":"泉州最有名的老街，但主街小吃重复；建议拐进旁边小巷子找吃的。","intro":"全长约 1700 米，东起钟楼、西至城西路，是泉州现存最古老的街道，保留大量闽南红砖古厝、骑楼与番仔楼，有「泉州古城活化石」之称。","highlights":["钟楼（十字路口地标，随手拍都出片）","莓超疯天台：双塔 + 落日，必拍","主街之外的小巷：象峰巷、金鱼巷、裴巷","一路吃过去：润饼菜、面线糊、醋肉、四果汤"],"hours":"全天开放，店铺多为 9:00–22:00","ticket":"免费","duration":"2–3 小时","stip":"⚠️ 语料原话「西街主街小吃重复且偏游客，拐进旁边小巷子找吃的更地道」。傍晚从天台往西拍双塔剪影效果最好；白天步行，傍晚可骑共享车。","ssrc":"语料 note_02/note_16 + 携程/去哪儿核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["泉州最早开发的街道之一，宋代已见证「市井十洲人」的盛况，与开元寺相依相生，至今仍是保存最完整的古街区之一，老字号与历史建筑密集。","东西向主街的西段故名「西街」，与东街在钟楼交汇；钟楼由南安籍工程师雷文铨于 1934 年设计建成，是古城「十字形城市框架」的地标。","主街之外，象峰巷、金鱼巷、裴巷等支巷保留闽南红砖古厝、骑楼与番仔楼，老铺与新店共生，是世遗古城「见人见物见生活」的活态切片。"],"photos":[{"src":"images/s3_1.jpg","cap":"西街远眺东西塔"},{"src":"images/s3_2.jpg","cap":"从屋顶望向钟楼与双塔"},{"src":"images/s3_3.jpg","cap":"红瓦屋顶与双塔同框"}]},{"name":"中山路","address":"泉州市鲤城区中山路","tag":"顺路逛","reason":"闽南骑楼老街，适合边走边吃，夜间也很美。","intro":"闽南骑楼老街，南洋风情，老字号云集。语料原话「骑楼 + 老铺，适合扫街」，是边走边吃的一条线。","highlights":["连绵骑楼建筑群","金鱼巷（值得拐进去）","老字号店铺与夜间霓虹"],"hours":"全天开放，店铺多为 9:00–22:00","ticket":"免费","duration":"1–2 小时","stip":"从钟楼往南走接中山南路，夜里的骑楼比白天更有味道。语料里有人专门推荐「晚上去中山路美食街，面线糊 + 海蛎煎 + 润饼菜」。","ssrc":"语料 note_20/note_06 + 评论 + 联网核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["文脉可溯至唐代南大街，元至正十二年（1352 年）拓城后「可容十四匹马齐驱」，是贯穿古城南北千年的商业中轴；1960 年董必武来泉留下「东西两座塔，南北一条街」之句。","1922 年泉州市政局拆城辟路，由南洋华侨投资、工程师雷文铨主持设计施工，1923 年动工分段建设、1935 年钟楼落成后基本全线竣工，为纪念孙中山改名中山路。沿街「五脚架」廊柱式骑楼融合南洋建筑语汇与闽南红砖工艺，是中西合璧的典范。","全长约 2.5 公里，是我国保存最完整的连排式骑楼商业街；2001 年获联合国教科文组织「亚太地区遗产保护优秀奖」，2010 年入选「中国十大历史文化名街」，2019 年《泉州市中山路骑楼建筑保护条例》施行。"],"photos":[{"src":"images/s4_1.jpg","cap":"骑楼夜景 · 廊柱灯光"},{"src":"images/s4_2.jpg","cap":"南洋风骑楼街角"}]},{"name":"天后宫","address":"泉州市鲤城区南门天后路","tag":"顺路去","reason":"福建最大妈祖庙，闽南民俗文化浓厚，二三十分钟可逛完。","intro":"始建于南宋庆元二年（1196 年），中国现存规模最大、规格最高的妈祖庙，郑和下西洋前均在此祭拜，是闽南人航海贸易的精神地标。","highlights":["牌楼式山门、古戏台、拜庭","天后殿金身妈祖神像","石雕里的船锚、海浪纹等海洋元素","对面的德济门遗址（顺路）"],"hours":"约 7:00–18:00（各源 7:30–17:30 也有，以现场为准）","ticket":"免费","duration":"1 小时","stip":"出来就是秉正堂石花膏（天后路总店），逛完直接吃四果汤。农历三月廿三妈祖诞辰前后有庙会。","ssrc":"语料 note_28 + 携程/去哪儿核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["始建于南宋庆元二年（1196 年），初名「顺济宫」，是宋元时期起源于泉州本地的海神妈祖祭祀建筑，也是世界范围妈祖信仰的重要传播中心。1988 年列为全国重点文物保护单位，2021 年列入世遗 22 处遗产点。","宫庙位于古城南端，南临晋江与德济门遗址（南宋 1230 年始建、元 1352 年拓建）、顺济桥遗址，是出海者祭拜妈祖后经江口码头、石湖码头扬帆海外的第一站，见证民间信仰与国家意志共同推动海洋贸易。","现存前殿后寝布局保留 16 世纪之前特征，山门飞檐剪瓷雕、龙柱为闽南工艺代表；中国台湾及东南亚许多妈祖庙皆由此「分灵」。"],"photos":[{"src":"images/s5_1.jpg","cap":"天后宫夜色 · 殿宇正面"},{"src":"images/s5_2.jpg","cap":"山门 · 剪瓷雕与龙柱"},{"src":"images/s5_3.jpg","cap":"天后宫全景"}]},{"name":"清净寺","address":"泉州市鲤城区涂门街108-110号","tag":"注意穿着","reason":"伊斯兰古寺、异域风情；勿穿短裤短裙拖鞋。","intro":"又称艾苏哈卜大清真寺，中国现存最古老的伊斯兰教寺，宋元时期阿拉伯商人的宗教圣地，海丝路上多元文化共存的见证，有「世界宗教建筑的一朵奇花」之誉。","highlights":["门楼：阿拉伯文浮雕与几何图案","奉天坛遗址","阿拉伯文碑刻","明善堂：闽南风格与伊斯兰元素混搭"],"hours":"约 9:00–17:15（各源 7:30–17:45 均有，以现场为准）","ticket":"3 元","duration":"1 小时","stip":"⚠️ 穿着硬要求：女性需及膝长裤/长裙，男性不可袒胸露背，短裤、短裙、拖鞋都不行。隔壁就是斯丹姜母鸭涂门街总店，可连着吃。","ssrc":"语料（穿着要求）+ 携程/去哪儿/头条核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["阿拉伯名「艾苏哈卜寺」，始建于北宋大中祥符二年（1009 年），位于当时泉州南墙外的「蕃坊」——波斯、阿拉伯穆斯林商人聚居区。1961 年列入首批全国重点文物保护单位，也是世遗 22 处遗产点之一，为中国现存最古老的伊斯兰教寺院之一。","元大德十四年（1310 年）由穆斯林主导修缮，奠定现存主体格局。门楼为典型西亚伊斯兰石构风格，奉天坛原穹顶在 1604 年泉州大地震中倒塌，仅余石柱与残墙，仍可见昔日规模。","与涂门街上的府文庙、关岳庙比邻而立：一条街容纳儒、伊斯兰与民间信仰，正是宋元泉州「涨海声中万国商」与多元社群共存的实物证据。"],"photos":[{"src":"images/s6_1.jpg","cap":"清净寺门楼 · 西亚石构"},{"src":"images/s6_2.jpg","cap":"门楼仰视 · 阿拉伯纹饰"},{"src":"images/s6_3.jpg","cap":"奉天坛遗址 · 地震后的残墙"}]},{"name":"五店市传统街区","address":"泉州市晋江市梅岭街道五店市","tag":"备选","reason":"闽南红砖古厝建筑群，适合拍照打卡；距古城约 30 分钟车程。","intro":"位于晋江老城区青阳核心，占地 126 亩、特色建筑 132 栋，是一片有 1300 多年历史的红砖古厝建筑群。百亩闽南古厝与摩天玻璃幕墙隔街相望，随手一拍就是半部闽南建筑史。","highlights":["蔡氏家庙：千年宗祠，红墙黛瓦挂满状元匾额","庄氏家庙：与蔡氏齐名的闽南宗祠典范","柳青新宅：民国华侨豪宅改造的「最美星巴克」","雁塔：五店市标志性地标","涴然别墅：中西合璧的民国洋楼"],"hours":"全天开放（24 小时）","ticket":"街区免费；民俗馆、岁时节庆馆需另购票","duration":"3–4 小时（半日）","stip":"距古城约 30 分钟车程，适合「想拍照」那天专门去。公交晋江 11/17/18/22 路到「五店市站」步行 2 分钟。行程里它与「古城补漏」是二选一。","ssrc":"携程攻略 + 福建省文旅厅（fjta.com）核实；语料 0 提及；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["晋江青阳的古老别称。相传唐开元年间蔡氏五人在青阳山下官道开五间饮食店，故称「五店市」；明代《青阳志》亦记作「吴店市」，两种说法并存。这里是晋江城区的发源地，已有 1300 余年历史。","街区占地 126 亩，保存 132 栋明清、民国至现代闽南建筑，有「皇宫起」红砖古厝、出砖入石墙体、燕尾脊与中西合璧洋楼，被誉为「闽南建筑博物馆」，2013 年「五店建筑群」列为福建省级文保。","蔡氏家庙、庄氏家庙是东南亚及中国台湾乡亲寻根谒祖的纽带；柳青新宅（1935）、涴然别墅等承载侨乡记忆。现为国家 4A 级景区、首批国家级旅游休闲街区。"],"photos":[{"src":"images/s7_1.jpg","cap":"燕尾脊与红砖古厝"},{"src":"images/s7_2.jpg","cap":"「出砖入石」墙角"}]},{"name":"洛阳桥","address":"泉州市洛江区万安街道洛阳桥","tag":"备选","reason":"国内四大古桥之一，退潮可看桥墩牡蛎；距古城较远。","intro":"又名万安桥，北宋皇祐五年始建、历时六年建成，中国现存最古老的跨海梁式石桥，中国古代四大名桥之一，有「海内第一桥」之誉。泉州谚语：「站着像东西塔，躺着像洛阳桥」。","highlights":["桥上石雕","「种蛎固基」——古人用牡蛎加固桥基的生物工程智慧","红树林与白鹭，日落时分极美"],"hours":"全天开放","ticket":"免费","duration":"1 小时","stip":"清晨或傍晚光线最柔和；退潮时能更清楚地看到桥墩上的牡蛎。在洛江区，离古城较远，建议专门安排半天。","ssrc":"携程/头条核实 + 语料（行程备选）；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["原名万安桥，位于洛阳江入海口，北宋皇祐五年（1053 年）动议，嘉祐四年（1059 年）十二月由泉州太守蔡襄主持建成，历时 6 年 8 个月，是中国现存最早的跨海梁式石桥，《泉州府志》称「海内第一桥」。","现存全长约 731 米、45 座船形桥墩，首创「筏形基础」「浮运悬机架桥」「养蛎固基」三大工艺，被桥梁专家茅以升誉为「中国古代桥梁的状元」，与赵州桥、卢沟桥、广济桥并称中国古代四大名桥。","它连通泉州北上福州、江浙的水陆转运网络，是世遗 22 处遗产点之一、1988 年全国重点文保。桥南蔡襄祠内《万安桥记》碑文、书、镌俱佳，号称「三绝」；民间谚语「站如东西塔，卧如洛阳桥」道尽其在泉州人心中的分量。"],"photos":[{"src":"images/s8_1.jpg","cap":"筏形基础与船形桥墩"},{"src":"images/s8_2.jpg","cap":"桥面石栏与洛阳江"}]},{"name":"洛伽寺","tag":"不推荐","reason":"远看壮观，实际可逛的不多，周边配套和交通一般。","intro":"石狮的海上寺庙，涨潮时整座庙像浮在海面上，看日落一绝——这也是它在小红书上最出圈的原因。","highlights":["海上寺庙的视觉奇观（涨潮时）","日落"],"hours":"全天（具体以现场为准）","ticket":"免费（以现场为准）","duration":"1–2 小时","stip":"⚠️ 本项目语料把它列进「不推荐」：远看壮观，实际可逛的不多，周边配套和交通一般。除非专门去看日落，否则不建议为它花半天。","ssrc":"语料（红黑榜 OCR 结论）+ 头条核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["位于石狮永宁宫屿岛，四面环海，涨潮时庙宇仿佛浮于海面，以「海上生庙、庙里看海」闻名，主祀观音，呼应闽南滨海渔民出海祈安的信仰传统。","关于始建年代，民间与旅游资料说法不一（有「始建于唐」等提法但缺乏一致史料佐证），现存寺院为依岛礁而建、经近现代重修的格局，具体沿革以寺方现场介绍为准。","与石狮黄金海岸、红塔湾同属永宁滨海线，日落时分飞檐映海最出片；但本攻略原语料将其列入「不推荐」专程前往（可逛内容有限、配套与交通一般），顺路看一眼即可。"],"photos":[{"src":"images/s9_1.jpg","cap":"航拍 · 海上生庙"},{"src":"images/s9_2.jpg","cap":"涨潮时的宫屿岛"}]},{"name":"不凡鲜花园艺","address":"泉州市鲤城区新华北路148号","tag":"体验","reason":"逛花市买束花带回去，顺路歇脚；离西街/开元寺不远，可插进行程空档。","intro":"新华北路上的一家鲜花园艺店，主打鲜花、绿植与花艺小物。泉州人日常买花的地方，想给行程加一点生活气，来这里挑一束当季花最合适。","highlights":["当季鲜切花与盆栽绿植","花束可按预算搭配，适合带回民宿拍照","离西湖公园、西街不远，顺路可达"],"hours":"以店铺当日营业时间为准（建议出行前电话确认）","ticket":"免费逛；买花另计","duration":"30–45 分钟","stip":"💡 早上花材最新鲜、品种最全；买完可以顺路去西湖公园或带回西街拍照。地址在新华北路，距培元中学、大寺后一带很近。","ssrc":"用户指定补充点 + 腾讯地图 POI（鲤城区新华北路，花鸟鱼虫类）；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["新华北路上的街角花艺店，并非历史古迹，却接得上泉州延续千年的「簪花」生活传统：蟳埔女簪花围所用的茉莉、素馨等「生花」，地方标准记载多来自近邻花村，买花、簪花早已融入本地日常。","作为行程中的「体验」点，它适合在开元寺、西街逛累之后顺路挑一束当季鲜花，把世遗古城的厚重感，掺进一点具体的市井生活气。"],"photos":[{"src":"images/s10_1.jpg","cap":"鲜花陈列 · 花艺氛围示意"},{"src":"images/s10_2.jpg","cap":"当季花束 · 花艺氛围示意"}]},{"name":"双囍簪花化妆摄影体验馆","address":"泉州市鲤城区泮宫内12号","tag":"体验","reason":"来泉州必做的事之一：簪花围 + 妆造 + 拍照，一整套下来两小时搞定。","intro":"位于府文庙旁的泮宫内，做蟳埔女簪花围妆造与旅拍。衣服款式多（新中式旗袍、马面裙、蟳埔女装、小娘惹装等），可簪花 + 化妆 + 摄影一条龙，也能只做妆造自己出去拍。","highlights":["簪花围妆造：可看图沟通想要的颜色和风格","服装选择多：旗袍 / 马面裙 / 蟳埔女装 / 小娘惹装","妆造后可穿出去玩一天，按约定时间归还","出片点：泮宫、文庙、金鱼巷、西街"],"hours":"08:00–21:00","ticket":"簪花 + 服装约 40 元起；化妆加约 39 元（人均约 82 元，摄影套餐另计）","duration":"1–2 小时","stip":"💡 建议先电话/线上预约，节假日和下午容易满档；想拍空景就约早场。做完妆造去文庙、金鱼巷、西街拍最好看，光线柔和的傍晚尤其出片。","ssrc":"用户指定补充点 + 腾讯地图 POI（评分 4.6 / 人均 82 / 电话 13625984273）+ 游笔记述核实；历史文化据泉州市政府、泉州网、申遗文本等公开资料整理","history":["体验的是蟳埔女「簪花围」妆造。蟳埔女与惠安女、湄洲女并称福建三大渔女；2008 年 6 月，「蟳埔女习俗」经国务院批准列入第二批国家级非物质文化遗产名录（编号 X-97）。","簪花围以骨笄横插固定圆髻，环戴花串、点缀边花，被誉为「行走的花园」；传统服饰为「大裾衫、阔脚裤、丁香耳坠」，老年妇女所扎红头巾「番巾」则透出海丝文化交融的痕迹。泉州市地方标准记载，蟳埔生花相传源自南宋蒲寿庚在云麓花园引种的茉莉、素馨等西域花木。","馆址在府文庙旁的泮宫内，做完妆造可步行去文庙、金鱼巷、西街取景，比专程前往蟳埔村更省时，也方便把古城动线串成一条线。"],"photos":[{"src":"images/s11_1.jpg","cap":"簪花围 · 非遗头饰"},{"src":"images/s11_2.jpg","cap":"簪花妆造体验"}]}];
 
 /* ═══ 地图选择器 ═══ */
 (function(){
@@ -1604,9 +1650,48 @@ window.__SIGHTS = [{"name":"开元寺","address":"泉州市鲤城区西街176号
   if (!mask) return;
   var D = window.__SIGHTS || [];
   var body = mask.querySelector('.sh-body');
+  var galWrap = document.getElementById('stGal');
+  var galImg = document.getElementById('galImg');
+  var galCount = document.getElementById('galCount');
+  var galCap = document.getElementById('galCap');
+  var galDots = document.getElementById('galDots');
+  var photos = [], pidx = 0, touchX = null;
+
+  function renderGal(){
+    if (!photos.length){ galWrap.style.display = 'none'; return; }
+    galWrap.style.display = '';
+    var ph = photos[pidx];
+    galImg.src = ph.src; galImg.alt = ph.cap || '';
+    galCount.textContent = ('0' + (pidx + 1)).slice(-2) + ' / ' + ('0' + photos.length).slice(-2);
+    galCap.textContent = ph.cap || '';
+    galDots.innerHTML = photos.map(function(_, k){
+      return '<button type="button" data-i="' + k + '" class="' + (k === pidx ? 'on' : '') +
+             '" aria-label="第 ' + (k + 1) + ' 张"></button>';
+    }).join('');
+  }
+  function stepGal(n){ if (photos.length){ pidx = (pidx + n + photos.length) % photos.length; renderGal(); } }
+  galImg.addEventListener('error', function(){ galWrap.style.display = 'none'; });
+  document.getElementById('galPrev').addEventListener('click', function(){ stepGal(-1); });
+  document.getElementById('galNext').addEventListener('click', function(){ stepGal(1); });
+  galDots.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button');
+    if (b && b.dataset.i !== undefined){ pidx = +b.dataset.i; renderGal(); }
+  });
+  galWrap.addEventListener('touchstart', function(e){ touchX = e.touches[0].clientX; }, {passive:true});
+  galWrap.addEventListener('touchend', function(e){
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX; touchX = null;
+    if (Math.abs(dx) > 40) stepGal(dx < 0 ? 1 : -1);
+  }, {passive:true});
+  document.addEventListener('keydown', function(e){
+    if (!mask.classList.contains('show') || !photos.length) return;
+    if (e.key === 'ArrowLeft') stepGal(-1);
+    else if (e.key === 'ArrowRight') stepGal(1);
+  });
 
   window.openSightSheet = function(i){
     var s = D[i]; if (!s) return;
+    photos = s.photos || []; pidx = 0; renderGal();
     document.getElementById('stName').textContent = s.name || '';
     var tg = document.getElementById('stTag');
     tg.textContent = s.tag || ''; tg.style.display = s.tag ? '' : 'none';
