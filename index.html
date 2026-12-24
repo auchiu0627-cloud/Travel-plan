@@ -1397,7 +1397,8 @@ footer{ text-align:center; font-size:13.5px; color:var(--muted);
   <footer>
     泉州 · 12.27–12.29 旅行指南 ｜ 点「导航」→ 选地图 App → 直接跳转本机导航<br>
     数据来源：3 篇小红书图文 + 29 篇美食笔记 + 腾讯地图/携程（德文虾仔面、录莳民宿）+ 多源天气 · 更新 2026-12-25<br>
-    景点图片来自网络公开资料，版权归原作者所有，仅作行程参考；不凡鲜花园艺为花艺氛围示意
+    景点图片来自网络公开资料，版权归原作者所有，仅作行程参考；不凡鲜花园艺为花艺氛围示意<br>\
+    景点讲解语音由微软 Azure 神经语音（晓晓）预合成，仅作个人行程参考
   </footer>
 
 </div>
@@ -1743,16 +1744,18 @@ window.__SIGHTS = [{"name":"开元寺","address":"泉州市鲤城区西街176号
     else if (e.key === 'ArrowRight') stepGal(1);
   });
 
-  /* ── 语音播报（Web Speech API：本地系统语音，无需联网） ── */
+  /* ── 语音播报（神经语音音频优先，Web Speech API 兜底） ── */
   var synth = window.speechSynthesis;
   var ttsBar = document.getElementById('stTts');
   var ttsPlay = document.getElementById('ttsPlay');
   var ttsRate = document.getElementById('ttsRate');
   var ttsStop = document.getElementById('ttsStop');
   var ttsStatus = document.getElementById('ttsStatus');
+  var ttsAudio = new Audio();
+  ttsAudio.preload = 'none';
   var rates = [1, 1.2, 0.85], rateIdx = 0;
-  var ttsState = 'idle', curSightIdx = -1;
-  var segs = [], segIdx = 0, keepAlive = null;
+  var ttsState = 'idle', curSightIdx = -1, ttsMode = 'audio', audioTried = false;
+  var segs = [], segIdx = 0, hiIdx = -1, keepAlive = null;
 
   function clearReading(){
     var els = body.querySelectorAll('.reading');
@@ -1769,9 +1772,76 @@ window.__SIGHTS = [{"name":"开元寺","address":"泉州市鲤城区西街176号
   }
   function stopTts(){
     stopKeep(); clearReading();
+    try{ ttsAudio.pause(); ttsAudio.currentTime = 0; }catch(e){}
     if (synth){ try{ synth.cancel(); }catch(e){} }
-    segs = []; segIdx = 0;
-    if (ttsState !== 'idle' || ttsStatus.textContent) setTts('idle', '点此听讲解 · 约 1 分钟');
+    segs = []; segIdx = 0; hiIdx = -1;
+    if (ttsState !== 'idle' || ttsStatus.textContent) setTts('idle', '点此听讲解 · 真人语音');
+  }
+  function buildSegs(){
+    var s = D[curSightIdx]; if (!s) return false;
+    segs = [];
+    if (s.intro) segs.push({text: s.name + '。' + s.intro, el: document.getElementById('stIntro')});
+    var histEls = body.querySelectorAll('#stHist p');
+    (s.history || []).forEach(function(t, k){ segs.push({text: t, el: histEls[k] || null}); });
+    return segs.length > 0;
+  }
+  function highlightSeg(k){
+    if (k === hiIdx || k < 0 || k >= segs.length) return;
+    hiIdx = k; clearReading();
+    var seg = segs[k];
+    if (seg.el){
+      seg.el.classList.add('reading');
+      if (seg.el.scrollIntoView){ try{ seg.el.scrollIntoView({block:'nearest', behavior:'smooth'}); }catch(e){} }
+    }
+    setTts('playing', '正在播报 ' + (k + 1) + '/' + segs.length);
+  }
+  function buildTimeline(){
+    var total = 0;
+    segs.forEach(function(g){ g.len = (g.text || '').length; total += g.len; });
+    var dur = ttsAudio.duration || 0, acc = 0;
+    segs.forEach(function(g){
+      g.start = dur * acc / (total || 1); acc += g.len; g.end = dur * acc / (total || 1);
+    });
+  }
+  ttsAudio.addEventListener('loadedmetadata', function(){
+    if (ttsState !== 'playing' || ttsMode !== 'audio') return;
+    buildTimeline(); highlightSeg(0);
+  });
+  ttsAudio.addEventListener('timeupdate', function(){
+    if (ttsState !== 'playing' || ttsMode !== 'audio' || !segs.length || !ttsAudio.duration) return;
+    var t = ttsAudio.currentTime, k = 0;
+    for (var i = 0; i < segs.length; i++){ if (t >= segs[i].start) k = i; }
+    highlightSeg(k);
+  });
+  ttsAudio.addEventListener('ended', function(){ if (ttsMode === 'audio') stopTts(); });
+  ttsAudio.addEventListener('error', function(){
+    if (ttsState !== 'playing' || ttsMode !== 'audio') return;
+    if (!audioTried && synth && window.SpeechSynthesisUtterance){
+      audioTried = true; ttsMode = 'browser'; startBrowserTts();
+    } else {
+      stopTts(); ttsStatus.textContent = '讲解音频加载失败，请检查网络';
+    }
+  });
+  function startAudioTts(){
+    ttsMode = 'audio';
+    stopTts();
+    if (!buildSegs()){ ttsStatus.textContent = '暂无可播报内容'; return; }
+    setTts('playing', '正在加载讲解音频…');
+    ttsAudio.src = 'audio/s' + curSightIdx + '.mp3';
+    ttsAudio.playbackRate = rates[rateIdx];
+    var pr = ttsAudio.play();
+    if (pr && pr.catch) pr.catch(function(err){
+      if (err && err.name === 'AbortError') return;
+      if (!audioTried && synth && window.SpeechSynthesisUtterance){
+        audioTried = true; ttsMode = 'browser'; startBrowserTts();
+      } else { stopTts(); ttsStatus.textContent = '请再点一次语音播报'; }
+    });
+  }
+  var voices = [];
+  function loadVoices(){ voices = synth ? (synth.getVoices() || []) : []; }
+  function zhVoice(){
+    var zh = voices.filter(function(v){ return /^zh/i.test(v.lang || ''); });
+    return zh.filter(function(v){ return /zh[-_]?CN/i.test(v.lang || ''); })[0] || zh[0] || null;
   }
   function speakSeg(){
     if (ttsState !== 'playing' || segIdx >= segs.length){ stopTts(); return; }
@@ -1798,59 +1868,56 @@ window.__SIGHTS = [{"name":"开元寺","address":"泉州市鲤城区西街176号
     };
     try{ synth.speak(u); }catch(e){ stopTts(); }
   }
-  function startTts(){
-    stopTts();
-    var s = D[curSightIdx]; if (!s) return;
-    segs = [];
-    if (s.intro) segs.push({text: s.name + '。' + s.intro, el: document.getElementById('stIntro')});
-    var histEls = body.querySelectorAll('#stHist p');
-    (s.history || []).forEach(function(t, k){ segs.push({text: t, el: histEls[k] || null}); });
-    if (!segs.length){ ttsStatus.textContent = '暂无可播报内容'; return; }
+  function startBrowserTts(){
+    stopKeep(); clearReading();
+    if (synth){ try{ synth.cancel(); }catch(e){} }
+    if (!buildSegs()){ ttsStatus.textContent = '暂无可播报内容'; return; }
     segIdx = 0;
     setTts('playing', '正在准备…');
     speakSeg();
-    stopKeep();
     keepAlive = setInterval(function(){
       if (ttsState === 'playing' && synth.speaking && !synth.paused){
         try{ synth.pause(); synth.resume(); }catch(e){}
       }
     }, 10000);
   }
-  var voices = [];
-  function loadVoices(){ voices = synth ? (synth.getVoices() || []) : []; }
-  function zhVoice(){
-    var zh = voices.filter(function(v){ return /^zh/i.test(v.lang || ''); });
-    return zh.filter(function(v){ return /zh[-_]?CN/i.test(v.lang || ''); })[0] || zh[0] || null;
-  }
-  if (!synth || !window.SpeechSynthesisUtterance){
-    ttsBar.style.display = 'none';
-    synth = null;
-  } else {
-    loadVoices();
-    if (synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices);
-    ttsPlay.addEventListener('click', function(){
-      if (ttsState === 'idle') startTts();
-      else if (ttsState === 'playing'){ try{ synth.pause(); }catch(e){} setTts('paused', '已暂停'); }
-      else { try{ synth.resume(); }catch(e){} setTts('playing', '继续播报'); }
-    });
-    ttsStop.addEventListener('click', stopTts);
-    ttsRate.addEventListener('click', function(){
-      rateIdx = (rateIdx + 1) % rates.length;
-      ttsRate.textContent = rates[rateIdx].toFixed(1) + '×';
-      if (ttsState !== 'idle'){
-        var pos = segIdx, paused = ttsState === 'paused';
-        stopTts(); segIdx = pos;
-        setTts('playing', '语速已调整');
-        speakSeg();
-        if (paused){ try{ synth.pause(); }catch(e){} setTts('paused', '已暂停'); }
-      }
-    });
-  }
+  loadVoices();
+  if (synth && synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices);
+  ttsPlay.addEventListener('click', function(){
+    if (ttsState === 'idle') startAudioTts();
+    else if (ttsState === 'playing'){
+      if (ttsMode === 'audio'){ ttsAudio.pause(); setTts('paused', '已暂停'); }
+      else { try{ synth.pause(); }catch(e){} setTts('paused', '已暂停'); }
+    } else {
+      if (ttsMode === 'audio'){
+        var pr = ttsAudio.play();
+        if (pr && pr.catch) pr.catch(function(){});
+        setTts('playing', '继续播报');
+      } else { try{ synth.resume(); }catch(e){} setTts('playing', '继续播报'); }
+    }
+  });
+  ttsStop.addEventListener('click', stopTts);
+  ttsRate.addEventListener('click', function(){
+    rateIdx = (rateIdx + 1) % rates.length;
+    ttsRate.textContent = rates[rateIdx].toFixed(1) + '×';
+    if (ttsState !== 'idle' && ttsMode === 'audio'){
+      ttsAudio.playbackRate = rates[rateIdx];
+      ttsStatus.textContent = '语速 ' + rates[rateIdx].toFixed(1) + '×';
+      return;
+    }
+    if (ttsState !== 'idle'){
+      var pos = segIdx, paused = ttsState === 'paused';
+      stopTts(); segIdx = pos;
+      setTts('playing', '语速已调整');
+      speakSeg();
+      if (paused){ try{ synth.pause(); }catch(e){} setTts('paused', '已暂停'); }
+    }
+  });
   window.addEventListener('pagehide', stopTts);
 
   window.openSightSheet = function(i){
     var s = D[i]; if (!s) return;
-    stopTts(); curSightIdx = i;
+    stopTts(); curSightIdx = i; audioTried = false; ttsMode = 'audio';
     photos = s.photos || []; pidx = 0; renderGal(); preloadPhotos(photos);
     document.getElementById('stName').textContent = s.name || '';
     var tg = document.getElementById('stTag');
