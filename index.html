@@ -1971,6 +1971,7 @@ window.__SIGHTS = [{"name":"开元寺","address":"泉州市鲤城区西街176号
     document.getElementById('stIntro').textContent = s.intro || '';
 
     var hist = s.history || [];
+    if (typeof hist === 'string') hist = [hist];
     var hsec = document.getElementById('stHistSec');
     hsec.style.display = hist.length ? '' : 'none';
     document.getElementById('stHist').innerHTML = hist.map(function(t){
@@ -1978,6 +1979,7 @@ window.__SIGHTS = [{"name":"开元寺","address":"泉州市鲤城区西街176号
     }).join('');
 
     var hl = s.highlights || [];
+    if (typeof hl === 'string') hl = hl.split(/[、,，;；]/).filter(Boolean);
     document.getElementById('stHlSec').style.display = hl.length ? '' : 'none';
     document.getElementById('stHl').innerHTML = hl.map(function(h){
       return '<li>' + String(h).replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</li>';
